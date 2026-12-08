@@ -6,7 +6,7 @@
  *   寫死 '/logo-y.png' 在正式站會 404。
  */
 import '../styles/global.css';
-import { LINE_URL, GITHUB_URL, FORM_URL, nav, tickerItems, faqs, BASE, withBase } from '../data/site';
+import { LINE_URL, GITHUB_URL, FORM_URL, nav, tickerItems, faqs, BASE, withBase, studio } from '../data/site';
 
 interface Props {
   title?: string;
@@ -19,7 +19,7 @@ interface Props {
 
 const {
   title = 'YoLab 軟體開發工作室 | 客製化系統・爬蟲・自動化・企業工具',
-  description = 'YoLab 軟體開發工作室 - 台灣一人軟體開發工作室，替中小企業與製造業把重複的人工作業寫成系統。客製化內部系統、流程自動化、爬蟲與資料整合、報表儀表板。程式碼公開在 GitHub。',
+  description = 'YoLab 軟體開發工作室 - 台灣的軟體開發工作室，替中小企業與製造業把重複的人工作業寫成系統。客製化內部系統、流程自動化、爬蟲與資料整合、報表儀表板。程式碼公開在 GitHub。',
   path = '',
   faqSchema = false,
 } = Astro.props;
@@ -37,8 +37,9 @@ const orgSchema = {
   logo: new URL(asset('logo-y.png'), Astro.site).href,
   image: ogImage,
   description:
-    '台灣的一人軟體開發工作室，替中小企業與製造業把重複的人工作業寫成系統。提供客製化內部系統、流程自動化、爬蟲與資料整合、企業報表儀表板、LINE / Discord Bot 開發。程式碼公開在 GitHub，交付附原始碼與文件。',
-  areaServed: { '@type': 'Country', name: '台灣' },
+    '台灣的軟體開發工作室，替中小企業與製造業把重複的人工作業寫成系統。提供客製化內部系統、流程自動化、爬蟲與資料整合、企業報表儀表板、LINE / Discord Bot 開發。程式碼公開在 GitHub，交付附原始碼與文件。',
+  foundingDate: String(studio.founded),
+  areaServed: studio.areas.map((name) => ({ '@type': 'AdministrativeArea', name })),
   availableLanguage: 'zh-TW',
   sameAs: [GITHUB_URL],
   knowsAbout: [
@@ -210,7 +211,7 @@ const faqPageSchema = {
           <a href={withBase('#opensource')}>開源實驗室</a>
           <a href={withBase('#projects')}>專案案例</a>
           <a href={withBase('#process')}>合作流程</a>
-          <a href={withBase('#about')}>關於我</a>
+          <a href={withBase('#about')}>關於 YoLab</a>
         </div>
         <div class="footer-col">
           <h4>聯絡</h4>
@@ -221,7 +222,7 @@ const faqPageSchema = {
       </div>
       <div class="container footer-bottom">
         <span>© 2026 YoLab 軟體開發工作室. 保留所有權利。</span>
-        <a href={GITHUB_URL} target="_blank" rel="noopener">github.com/Yakitori197 · 21 repos public</a>
+        <a href={GITHUB_URL} target="_blank" rel="noopener">github.com/Yakitori197 · 14 repos public</a>
       </div>
     </footer>
 

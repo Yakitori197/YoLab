@@ -53,13 +53,31 @@ export const stack = [
   'LINE Bot', 'Discord Bot', 'Docker', 'Caddy', 'GitHub Actions',
 ];
 
+/**
+ * main 分支上有「每次 push 都跑測試」的 GitHub Actions、且最近一次結果為成功的 repo。
+ * 訪客可在各 repo 的 Actions 頁自行查證，所以只列真的在跑的；加入前先確認 workflow 已在 main。
+ * 2026-12-08 查核。Discord_StockBot / Stock_LineBot_Public 的 CI 還在
+ * codex/ci-docker-validation 分支，合併進 main 且通過後再加入。
+ */
+export const ciRepos = [
+  'yolab-quote',
+  'yolab-devlog',
+  'yolab-agent-skill-guard',
+  'yolab-data-contract-guard',
+  'yolab-excel-auditor',
+  'yolab-paper-trading-lab',
+  'build-your-own-data-stack',
+];
+
 export const stats = {
-  repos: 21,
-  tests: 888,
+  repos: 14,
+  ci: ciRepos.length,
   industries: 7,
 };
 
 export interface Service {
+  /** 客戶最常講的原話，服務區左欄（紅點） */
+  quote: string;
   title: string;
   pain: string;
   tech: string;
@@ -67,31 +85,37 @@ export interface Service {
 
 export const services: Service[] = [
   {
+    quote: '月底要開五個 Excel 互相對數字',
     title: '客製化內部系統',
     pain: '表單、審核、庫存不必再開五個 Excel 互相對數字，同一套系統裡就查得到。',
     tech: 'FastAPI · PostgreSQL · TypeScript',
   },
   {
+    quote: '每天早上都在抄同一份東西',
     title: '流程自動化',
     pain: '每天固定要做的抄寫、轉檔、寄報表，改成排程在你上班前跑完。',
     tech: 'Python · GitHub Actions · Docker',
   },
   {
+    quote: '資料散在三個網站跟一個資料庫',
     title: '爬蟲與資料整合',
     pain: '供應商網站、公開資料、內部資料庫散在各處，整成一張真的能用的表。',
     tech: 'Playwright · Pandas · SQLite',
   },
   {
+    quote: '老闆要數字，我只能等月底彙整',
     title: '企業報表儀表板',
     pain: '老闆想看的數字打開網頁就有，不用等月底有人手動彙整。',
     tech: 'FastAPI · Astro · Chart',
   },
   {
+    quote: '出事了要有人剛好去看才知道',
     title: 'LINE / Discord Bot',
     pain: '異常、進度、日報主動推到群組，不必有人記得每天去查一次。',
     tech: 'LINE Bot SDK · Discord.py',
   },
   {
+    quote: '怕做完工程師就找不到人',
     title: '系統維護與交接',
     pain: '交付附原始碼與文件，上線後仍能回報問題；要換人接手也交得出去。',
     tech: 'Docs · Caddy · 監控',
@@ -116,9 +140,7 @@ export const repos: Repo[] = [
   { name: 'CCD_System', desc: 'CCD 視覺檢測與不良品自動剔除', lang: 'Python / OpenCV' },
   { name: 'Stock_LineBot', desc: '股市行情 LINE 推播機器人', lang: 'Python', slug: 'Stock_LineBot_Public' },
   { name: 'Discord_StockBot', desc: '股市行情 Discord 推播機器人', lang: 'Python' },
-  { name: '115-PCIC', desc: '品管證照題庫練習網站', lang: 'JavaScript' },
-  { name: 'Holdem', desc: '德州撲克勝率計算器', lang: 'Python' },
-  { name: 'Yolov8_TrainSystem', desc: 'YOLOv8 模型訓練與標註流程工具', lang: 'Python' },
+  { name: 'Quiz-Station', desc: '品管與建築法規題庫練習網站', lang: 'JavaScript' },
 ];
 
 export const repoUrl = (r: Repo) => `${GITHUB_URL}/${r.slug ?? r.name}`;
@@ -423,10 +445,17 @@ export const steps = [
   },
 ];
 
+/** 工作室基本資料（使用者 2026-12-08 提供）。不寫人數。 */
+export const studio = {
+  founded: 2024,
+  areas: ['台中', '彰化', '雲林', '嘉義'],
+  clients: '經濟部、中國工程師學會、教育部，以及 10 家以上中小企業',
+};
+
 export const aboutPoints = [
   { title: '直接對接', desc: '談需求的人就是寫程式的人，不必轉述兩次。' },
   { title: '不轉包', desc: '不外派、不轉手給第三方，程式由我自己寫。' },
-  { title: '公開程式碼', desc: '21 個 repo 公開在 GitHub，寫得好不好你自己判斷。' },
+  { title: '公開程式碼', desc: '14 個 repo 公開在 GitHub，寫得好不好你自己判斷。' },
   { title: '會說做不到', desc: '吃不下的時程與範圍會當面講，不先接再拖。' },
 ];
 
@@ -448,8 +477,8 @@ export const faqs = [
     a: '報價前會先寫一份範圍文件：做哪些功能、不做哪些、幾週、多少錢，用你聽得懂的話寫。你看完同意才開始，中途要加東西也是先估工時再決定。',
   },
   {
-    q: '一個人做，會不會做太慢或做不完？',
-    a: '所以我會先確認時程吃不吃得下，吃不下會直接說。單一系統的常見規模是 3 到 8 週，開發期間每週給你一次可以點的版本，進度看得到。',
+    q: '會不會做太慢或做不完？',
+    a: '接案前會先確認時程吃不吃得下，吃不下會直接說。單一系統的常見規模是 3 到 8 週，開發期間每週給你一次可以點的版本，進度看得到。',
   },
   {
     q: '我們現在都用 Excel，資料要重新輸入嗎？',
