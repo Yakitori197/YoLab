@@ -383,15 +383,15 @@ export const cases: CaseStudy[] = [
   {
     slug: 'quiz-analytics',
     industry: '教育訓練',
-    category: 'dashboard',
-    categoryLabel: '儀表板',
+    category: 'automation',
+    categoryLabel: '自動化',
     status: '已交付',
-    title: '題庫練習與錯題統計',
-    summary: '紙本題庫改成線上練習即時判卷，錯題依章節統計成儀表板。',
+    title: '題庫練習與錯題複習',
+    summary: '紙本題庫改成線上練習即時判卷，答錯的題目自動整理成錯題複習。',
     beforeFile: '紙本題庫成績.xlsx',
     afterFile: 'pcic-web',
-    before: '紙本題庫發下去，學員不知道自己弱在哪，講師也看不到分佈。',
-    after: '線上練習即時判卷，錯題依章節統計成儀表板。',
+    before: '紙本題庫發下去，學員做完只知道分數，不知道自己錯在哪、該加強哪一類。',
+    after: '線上練習即時判卷，錯題自動收集複習，可依年度、法規與分類篩選。',
     sheet: {
       head: ['學員', '分數', '章節', '弱項'],
       rows: [
@@ -399,19 +399,19 @@ export const cases: CaseStudy[] = [
         [{ t: 'B 君' }, { t: '64' }, { t: '—', warn: true }, { t: '不明', warn: true }],
       ],
     },
-    kpis: ['2,000 題', '錯題已分類'],
+    kpis: ['3,489 題', '錯題複習'],
     bars: [38, 74, 50, 66, 82, 44, 70, 58, 76],
-    results: ['2,000 題上線', '弱項章節 一眼可見'],
+    results: ['3,489 題上線', '錯題 自動整理複習'],
     detail: {
       context:
-        '證照考前訓練用紙本題庫，學員做完只知道分數，不知道自己哪個章節特別弱；講師也看不到全班的弱項分佈，只能憑印象加強。',
+        '證照考前訓練用紙本題庫，學員做完只知道分數，不知道自己哪一類題目特別弱，也很難針對錯題反覆練習。',
       approach: [
-        '題庫全部數位化並標記章節與難度。',
-        '線上練習即時判卷，做完立刻看到錯在哪、對應課本哪一節。',
-        '講師端儀表板呈現全班的章節正確率，上課前就知道要加強什麼。',
-        '純前端實作，不需要後端與帳號，學員打開網頁就能用。',
+        '兩套題庫全部數位化：品管 2,689 題、建築師營建法規 800 題，並標記年度、法規與分類。',
+        '測驗模式隨機抽題、即答即判；答錯的題目自動收進錯題複習。',
+        '建築師題庫依考選部採計答案判分，並標示考後是否修法，提醒歷史答案僅供參考。',
+        '單一 HTML 檔、零依賴，不需要後端與帳號，打開就能用，離線也可以；進度存在學員自己的瀏覽器。',
       ],
-      outcome: '2,000 題上線，學員與講師都能一眼看出弱項章節。',
+      outcome: '3,489 題上線，學員可以依分類練習、即時知道對錯，並針對錯題反覆複習。',
       stack: ['JavaScript', '純靜態部署'],
       duration: '約 3 週',
     },
@@ -456,7 +456,7 @@ export const steps = [
 export const studio = {
   founded: 2024,
   areas: ['台中', '彰化', '雲林', '嘉義'],
-  clients: '經濟部、中國工程師學會、教育部，以及 10 家以上中小企業',
+  clients: '政府單位與 10 家以上中小企業',
 };
 
 export const aboutPoints = [
@@ -469,9 +469,9 @@ export const aboutPoints = [
 export const skills = [
   { name: '後端與資料', years: '5 年+', items: 'Python · FastAPI · PostgreSQL · SQLite · Pandas' },
   { name: '自動化與爬蟲', years: '5 年+', items: 'Playwright · GitHub Actions · 排程與重試機制' },
-  { name: '前端與儀表板', years: '4 年+', items: 'TypeScript · Astro · 原生 JS · 響應式版面' },
+  { name: '前端與儀表板', years: '3 年+', items: 'TypeScript · Astro · 原生 JS · 響應式版面' },
   { name: '影像與檢測', years: '3 年+', items: 'YOLOv8 · OpenCV · CCD 產線整合' },
-  { name: '部署與維運', years: '4 年+', items: 'Docker · Caddy · 監控與備份' },
+  { name: '部署與維運', years: '3 年+', items: 'Docker · Caddy · 監控與備份' },
 ];
 
 /**

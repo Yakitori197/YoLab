@@ -7,6 +7,10 @@ import {
 } from '../data/site';
 
 const caseUrl = (slug: string) => withBase(`cases/${slug}/`);
+// 只顯示有案例的分類，避免點了出現空白
+const visibleCategories = caseCategories.filter(
+  (c) => c.key === 'all' || cases.some((x) => x.category === c.key),
+);
 
 // 跑馬燈要無縫循環,把清單接兩份(CSS 動畫位移 -50%)
 const stackLoop = [...stack, ...stack];
@@ -182,7 +186,7 @@ const repoRow2 = repos.slice(6, 12);
       </div>
 
       <div class="case-tabs" role="tablist" aria-label="案例分類">
-        {caseCategories.map((c, i) => (
+        {visibleCategories.map((c, i) => (
           <button
             class={i === 0 ? 'tab is-active' : 'tab'}
             data-filter={c.key}
