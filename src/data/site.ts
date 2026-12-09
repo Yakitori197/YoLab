@@ -456,7 +456,7 @@ export const steps = [
 export const studio = {
   founded: 2024,
   areas: ['台中', '彰化', '雲林', '嘉義'],
-  clients: '經濟部、中國工程師學會、教育部，以及 10 家以上中小企業',
+  clients: '政府單位與 10 家以上中小企業',
 };
 
 export const aboutPoints = [
