@@ -33,6 +33,7 @@ export const nav = [
   { href: '#opensource', label: '開源實驗室' },
   { href: '#projects', label: '專案案例' },
   { href: '#process', label: '合作流程' },
+  { href: '#pricing', label: '方案與價格' },
   { href: '#faq', label: '常見問題' },
 ];
 
@@ -53,11 +54,14 @@ export const stack = [
   'LINE Bot', 'Discord Bot', 'Docker', 'Caddy', 'GitHub Actions',
 ];
 
+/** 下方 GitHub 數字的統計日期；更新數字時一起改。 */
+export const STATS_AS_OF = '2026-12-08';
+
 /**
  * main 分支上有「每次 push 都跑測試」的 GitHub Actions、且最近一次結果為成功的 repo。
  * 訪客可在各 repo 的 Actions 頁自行查證，所以只列真的在跑的；加入前先確認 workflow 已在 main。
- * 2026-12-08 查核。Discord_StockBot / Stock_LineBot_Public 的 CI 還在
- * codex/ci-docker-validation 分支，合併進 main 且通過後再加入。
+ * 查核方式：GitHub API `actions/runs?branch=main`，看該 workflow 最近一次 push 的 conclusion。
+ * Discord_StockBot / Stock_LineBot_Public 的 CI 還在 PR 分支，合併進 main 且通過後再加入。
  */
 export const ciRepos = [
   'yolab-quote',
@@ -66,13 +70,16 @@ export const ciRepos = [
   'yolab-data-contract-guard',
   'yolab-excel-auditor',
   'yolab-paper-trading-lab',
+  'yolab-sales-dashboard',
+  'yolab-web-watch',
   'build-your-own-data-stack',
+  'GitHub_UploadSystem',
 ];
 
 export const stats = {
-  repos: 14,
+  /** GitHub API `users/Yakitori197/repos` 的公開 repo 數（不含 fork；含 Profile 與官網 repo） */
+  repos: 19,
   ci: ciRepos.length,
-  industries: 7,
 };
 
 export interface Service {
@@ -455,7 +462,7 @@ export const studio = {
 export const aboutPoints = [
   { title: '直接對接', desc: '談需求的人就是寫程式的人，不必轉述兩次。' },
   { title: '不轉包', desc: '不外派、不轉手給第三方，程式由我自己寫。' },
-  { title: '公開程式碼', desc: '14 個 repo 公開在 GitHub，寫得好不好你自己判斷。' },
+  { title: '公開程式碼', desc: '工具與作品的程式碼公開在 GitHub，寫得好不好你自己判斷。' },
   { title: '會說做不到', desc: '吃不下的時程與範圍會當面講，不先接再拖。' },
 ];
 
@@ -465,6 +472,20 @@ export const skills = [
   { name: '前端與儀表板', years: '4 年+', items: 'TypeScript · Astro · 原生 JS · 響應式版面' },
   { name: '影像與檢測', years: '3 年+', items: 'YOLOv8 · OpenCV · CCD 產線整合' },
   { name: '部署與維運', years: '4 年+', items: 'Docker · Caddy · 監控與備份' },
+];
+
+/**
+ * 入門方案的價格與交付時間（使用者 2026-12-08 確認）。
+ * 參考 Tasker 同類服務與案件預算，見 GITHUB DOCS 的報告；樣本少，只是區間。
+ */
+export const PRICING_NOTE = '實際報價依需求範圍而定，訪談後會寫成書面範圍與報價。第一次諮詢免費。';
+
+export const packages = [
+  { title: 'Excel／報表自動化', scope: '單一流程，例如每日彙整、轉檔、寄報表', price: 'NT$5,000–30,000', time: '3 天–2 週' },
+  { title: '網頁資料擷取＋通知', scope: '定時擷取網頁資料，變動時推到 LINE 或 Discord', price: 'NT$8,000–30,000', time: '1–3 週' },
+  { title: 'LINE 查詢／通知機器人', scope: '查詢資料、異常與日報主動推播', price: 'NT$15,000–50,000', time: '2–4 週' },
+  { title: '小型客製系統', scope: '單一流程、單一工廠，例如工單或品檢紀錄', price: 'NT$50,000–150,000', time: '1–2 個月' },
+  { title: '完整客製系統', scope: '多角色、多廠區、串接設備；先做付費需求訪談', price: 'NT$150,000 起', time: '2–3 個月' },
 ];
 
 export const faqs = [

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   LINE_URL, GITHUB_URL, stack, stats, services, repos, repoUrl,
   caseCategories, cases, steps, aboutPoints, skills, faqs, withBase, studio,
+  STATS_AS_OF, packages, PRICING_NOTE,
 } from '../data/site';
 
 const caseUrl = (slug: string) => withBase(`cases/${slug}/`);
@@ -36,7 +37,7 @@ const repoRow2 = repos.slice(6, 12);
             看公開的程式碼 →
           </a>
         </div>
-        <p class="hero-note">首次諮詢不收費 · 24 小時內回覆 · 報價前先講清楚範圍</p>
+        <p class="hero-note">首次諮詢不收費 · 1 個工作天內回覆 · 報價前先講清楚範圍</p>
       </div>
 
       <div
@@ -72,12 +73,12 @@ const repoRow2 = repos.slice(6, 12);
         </div>
         <div class="stat-label">每次修改自動測試的專案<br /><span class="stat-cta">在 GitHub 查看 ↗</span></div>
       </a>
-      <div class="stat">
-        <div class="stat-num stat-plain">
-          <span class="count" data-count={stats.industries}>0</span><span class="unit">類</span>
+      <a class="stat stat-link" href={withBase('#projects')}>
+        <div class="stat-num">
+          <span class="count" data-count={cases.length}>0</span><span class="unit">個</span>
         </div>
-        <div class="stat-label">服務過的產業別<br /><span class="stat-muted">畜牧、金屬加工、品管…</span></div>
-      </div>
+        <div class="stat-label">附流程與成果的公開案例<br /><span class="stat-cta">往下看案例 ↓</span></div>
+      </a>
       <div class="stat stat-green">
         <div class="stat-ba">
           <span class="ba-before">3小時</span>
@@ -87,6 +88,7 @@ const repoRow2 = repos.slice(6, 12);
         <div class="stat-label">客戶每日作業時間<br /><span class="stat-muted">畜牧業日報彙整，實際案例</span></div>
       </div>
     </div>
+    <p class="container stats-note">GitHub 數字統計至 {STATS_AS_OF}，可在 GitHub 自行查證。</p>
   </section>
 
   <!-- ===== 服務項目 ===== -->
@@ -276,6 +278,29 @@ const repoRow2 = repos.slice(6, 12);
     </div>
   </section>
 
+  <!-- ===== 方案與價格 ===== -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">PRICING</div>
+        <h2 class="sec-title">先看大概要多少錢、多久</h2>
+        <p class="sec-desc">{PRICING_NOTE}</p>
+      </div>
+      <ul class="price-list">
+        {packages.map((p) => (
+          <li class="price-row">
+            <div class="price-main">
+              <h3>{p.title}</h3>
+              <p>{p.scope}</p>
+            </div>
+            <div class="price-num">{p.price}</div>
+            <div class="price-time">交付 {p.time}</div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <!-- ===== 關於 ===== -->
   <section class="about" id="about">
     <div class="container about-grid">
@@ -348,7 +373,7 @@ const repoRow2 = repos.slice(6, 12);
           或填表單留下需求
         </a>
       </div>
-      <p class="cta-note">24 小時內回覆 · LINE ID：@442fjdqq</p>
+      <p class="cta-note">1 個工作天內回覆 · LINE ID：@442fjdqq</p>
     </div>
   </section>
 </BaseLayout>
