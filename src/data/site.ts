@@ -469,9 +469,9 @@ export const aboutPoints = [
 export const skills = [
   { name: '後端與資料', years: '5 年+', items: 'Python · FastAPI · PostgreSQL · SQLite · Pandas' },
   { name: '自動化與爬蟲', years: '5 年+', items: 'Playwright · GitHub Actions · 排程與重試機制' },
-  { name: '前端與儀表板', years: '4 年+', items: 'TypeScript · Astro · 原生 JS · 響應式版面' },
+  { name: '前端與儀表板', years: '3 年+', items: 'TypeScript · Astro · 原生 JS · 響應式版面' },
   { name: '影像與檢測', years: '3 年+', items: 'YOLOv8 · OpenCV · CCD 產線整合' },
-  { name: '部署與維運', years: '4 年+', items: 'Docker · Caddy · 監控與備份' },
+  { name: '部署與維運', years: '3 年+', items: 'Docker · Caddy · 監控與備份' },
 ];
 
 /**
