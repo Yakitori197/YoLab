@@ -79,7 +79,7 @@ export const ciRepos = [
 
 export const stats = {
   /** GitHub API `users/Yakitori197/repos` 的公開 repo 數（不含 fork；含 Profile 與官網 repo） */
-  repos: 20,
+  repos: 21,
   ci: ciRepos.length,
 };
 
@@ -139,6 +139,7 @@ export interface Repo {
 }
 
 export const repos: Repo[] = [
+  { name: 'yolab-aoi-demo', desc: '免硬體 AOI 瑕疵檢測：OK／NG 判定、瑕疵框與差異熱點 Demo', lang: 'Python' },
   { name: 'yolab-workorder', desc: '工廠工單派工、手機品檢與良率報表 Demo', lang: 'Python / React' },
   { name: 'yolab-quote', desc: '股市行情統一套件，一行取得多來源報價', lang: 'Python' },
   { name: 'yolab-excel-auditor', desc: 'Excel/CSV 資料品質健檢，純前端開箱即用', lang: 'JavaScript' },
@@ -189,6 +190,21 @@ export const demos: Demo[] = [
     stack: 'FastAPI · PostgreSQL · React',
     note: '使用虛構資料的展示版，程式碼與啟動步驟都在 GitHub。',
     shot: { src: 'demos/workorder-orders.png', alt: '工單列表，顯示站別、交期、良率與狀態', caption: '工單列表' },
+  },
+  {
+    name: 'yolab-aoi-demo',
+    title: 'AOI 瑕疵檢測',
+    summary:
+      '不用買設備就能看懂 AOI：選一張金屬墊圈或軸套的影像，系統判定 OK／NG、框出瑕疵位置並顯示差異熱點。批次檢測一次看完良率、NG 與漏判。',
+    points: [
+      '合成測試集 192 張：NG 偵出 90.28%，正常件誤判 0',
+      '刮痕、凹點／異物、缺角分類，標出位置與大小',
+      '單張判定約 3 毫秒，一般電腦就能跑',
+    ],
+    custom: ['產品與瑕疵種類', '判定規則與門檻', '相機與光源規劃', '工單／MES 串接'],
+    stack: 'Python · OpenCV · FastAPI',
+    note: '使用合成影像的展示版，結果不代表產線良率；導入時以客戶實拍影像調整。',
+    shot: { src: 'demos/aoi-ring-ng.png', alt: '單張檢測畫面，墊圈刮痕判定 NG，左邊框出瑕疵、右邊顯示差異熱點', caption: '單張檢測' },
   },
 ];
 
