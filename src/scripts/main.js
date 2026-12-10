@@ -105,6 +105,65 @@
         });
     })();
 
+    /* ---------- 作品 Demo 輪播:每 6 秒自動換下一張;滑鼠移入、聚焦、觸控時暫停;可左右滑動 ---------- */
+    (function demoCarousel() {
+        $$("[data-demo-carousel]").forEach(function (root) {
+            var vp = root.querySelector("[data-demo-viewport]");
+            var slides = vp ? vp.children : [];
+            if (!vp || slides.length < 2) return;
+            var dots = root.querySelectorAll("[data-demo-dot]");
+            var idx = 0, hover = false, visible = true, resumeAt = 0, st;
+
+            function current() {
+                var best = 0, d = Infinity;
+                for (var k = 0; k < slides.length; k++) {
+                    var dk = Math.abs(slides[k].offsetLeft - slides[0].offsetLeft - vp.scrollLeft);
+                    if (dk < d) { d = dk; best = k; }
+                }
+                return best;
+            }
+            function mark(i) {
+                idx = i;
+                for (var k = 0; k < dots.length; k++) {
+                    dots[k].classList.toggle("is-active", k === i);
+                    dots[k].setAttribute("aria-current", k === i ? "true" : "false");
+                }
+            }
+            function go(i) {
+                var n = slides.length;
+                i = (i + n) % n;
+                vp.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: reduceMotion ? "auto" : "smooth" });
+                mark(i);
+            }
+            function holdOff() { resumeAt = Date.now() + 10000; }
+            function tick() {
+                if (hover || !visible || document.hidden || Date.now() < resumeAt) return;
+                go(idx + 1);
+            }
+
+            vp.addEventListener("scroll", function () {
+                clearTimeout(st);
+                st = setTimeout(function () { mark(current()); }, 80);
+            }, { passive: true });
+            root.addEventListener("mouseenter", function () { hover = true; });
+            root.addEventListener("mouseleave", function () { hover = false; });
+            root.addEventListener("focusin", function () { hover = true; });
+            root.addEventListener("focusout", function () { hover = false; });
+            vp.addEventListener("touchstart", holdOff, { passive: true });
+            var prev = root.querySelector("[data-demo-prev]"), next = root.querySelector("[data-demo-next]");
+            if (prev) prev.addEventListener("click", function () { holdOff(); go(current() - 1); });
+            if (next) next.addEventListener("click", function () { holdOff(); go(current() + 1); });
+            for (var k = 0; k < dots.length; k++) {
+                dots[k].addEventListener("click", function (e) { holdOff(); go(Number(e.currentTarget.getAttribute("data-demo-dot"))); });
+            }
+            if ("IntersectionObserver" in window) {
+                new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.3 }).observe(root);
+            }
+            mark(0);
+            if (!reduceMotion) setInterval(tick, 6000);
+        });
+    })();
+
     /* ---------- Hero:Excel 格子 → 匯流 → 立體 Y(canvas 粒子動畫) ----------
        依使用者要求一直播放、不放暫停鍵;只有捲出畫面時停止計算(看不到,省電)。 */
     (function heroFx() {

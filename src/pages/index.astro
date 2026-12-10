@@ -132,36 +132,51 @@ const repoRow2 = repos.slice(6, 12);
       <a class="btn btn-outline-light" href={GITHUB_URL} target="_blank" rel="noopener">前往 GitHub ↗</a>
     </div>
 
-    {demos.map((d) => (
-      <div class="container">
-        <article class="demo-card" aria-labelledby={`demo-${d.name}`}>
-          <div class="demo-body">
-            <div class="demo-tags">
-              <span class="demo-badge">作品 Demo</span>
-              <code>{d.name}</code>
+    <div class="container">
+      <div class="demo-carousel" data-demo-carousel role="region" aria-roledescription="carousel" aria-label="作品 Demo">
+        <div class="demo-viewport" data-demo-viewport>
+          {demos.map((d, i) => (
+            <article class="demo-card" role="group" aria-roledescription="slide" aria-labelledby={`demo-${d.name}`}>
+            <div class="demo-body">
+              <div class="demo-tags">
+                <span class="demo-badge">作品 Demo</span>
+                <code>{d.name}</code>
+              </div>
+              <h3 id={`demo-${d.name}`}>{d.title}</h3>
+              <p class="demo-summary">{d.summary}</p>
+              <ul class="demo-points">
+                {d.points.map((p) => <li>{p}</li>)}
+              </ul>
+              <div class="demo-custom">
+                <span class="demo-custom-label">可依需求客製</span>
+                <div class="demo-chips">{d.custom.map((c) => <span>{c}</span>)}</div>
+              </div>
+              <div class="demo-foot">
+                <a class="btn btn-primary" href={`${GITHUB_URL}/${d.name}`} target="_blank" rel="noopener">看程式碼與截圖 ↗</a>
+                <span class="demo-stack">{d.stack}</span>
+              </div>
+              <p class="demo-note">{d.note}</p>
             </div>
-            <h3 id={`demo-${d.name}`}>{d.title}</h3>
-            <p class="demo-summary">{d.summary}</p>
-            <ul class="demo-points">
-              {d.points.map((p) => <li>{p}</li>)}
-            </ul>
-            <div class="demo-custom">
-              <span class="demo-custom-label">可依需求客製</span>
-              <div class="demo-chips">{d.custom.map((c) => <span>{c}</span>)}</div>
+            <figure class="demo-shot">
+              <img src={withBase(d.shot.src)} alt={d.shot.alt} loading="lazy" decoding="async" />
+              <figcaption>{d.shot.caption}</figcaption>
+            </figure>
+            </article>
+          ))}
+        </div>
+        {demos.length > 1 && (
+          <div class="demo-nav">
+            <button class="demo-arrow" type="button" data-demo-prev aria-label="上一個作品">‹</button>
+            <div class="demo-dots">
+              {demos.map((d, i) => (
+                <button type="button" class="demo-dot" data-demo-dot={i} aria-label={`顯示${d.title}`} />
+              ))}
             </div>
-            <div class="demo-foot">
-              <a class="btn btn-primary" href={`${GITHUB_URL}/${d.name}`} target="_blank" rel="noopener">看程式碼與截圖 ↗</a>
-              <span class="demo-stack">{d.stack}</span>
-            </div>
-            <p class="demo-note">{d.note}</p>
+            <button class="demo-arrow" type="button" data-demo-next aria-label="下一個作品">›</button>
           </div>
-          <figure class="demo-shot">
-            <img src={withBase(d.shot.src)} alt={d.shot.alt} loading="lazy" decoding="async" />
-            <figcaption>{d.shot.caption}</figcaption>
-          </figure>
-        </article>
+        )}
       </div>
-    ))}
+    </div>
 
     <div class="oss-rows">
       <div class="oss-row">
