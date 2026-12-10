@@ -85,11 +85,12 @@ export const ciRepos = [
   'yolab-workorder',
   'yolab-aoi-demo',
   'yolab-doc-qa',
+  'yolab-doc-entry',
 ];
 
 export const stats = {
   /** GitHub API `users/Yakitori197/repos` 的公開 repo 數（不含 fork；含 Profile 與官網 repo） */
-  repos: 22,
+  repos: 23,
   ci: ciRepos.length,
 };
 
@@ -157,6 +158,7 @@ export interface Repo {
 }
 
 export const repos: Repo[] = [
+  { name: 'yolab-doc-entry', desc: '單據辨識入帳：訂單、送貨單、發票抓出欄位，有疑慮的標出來，確認後匯出 Excel／ERP CSV', lang: 'Python' },
   { name: 'yolab-doc-qa', desc: '企業文件問答：中文問規章與規格，答案附原文來源、依角色限制可讀文件', lang: 'Python' },
   { name: 'yolab-aoi-demo', desc: '免硬體 AOI 瑕疵檢測：OK／NG 判定、瑕疵框與差異熱點 Demo', lang: 'Python' },
   { name: 'yolab-workorder', desc: '工廠工單派工、手機品檢與良率報表 Demo', lang: 'Python / React' },
@@ -239,6 +241,21 @@ export const demos: Demo[] = [
     stack: 'Python · FastAPI · BM25 檢索 · Claude API（選用）',
     note: '使用虛構文件的展示版。Claude 模式需自備 API 憑證，會把檢索到的段落送到 Anthropic API，導入時須確認資料政策或改用地端模型。',
     shot: { src: 'demos/docqa-ring-source.png', alt: '問答畫面：詢問 RING-042 外徑公差，右側顯示規格書原文並標示相關句', caption: '查規格附來源' },
+  },
+  {
+    name: 'yolab-doc-entry',
+    title: '單據辨識入帳',
+    summary:
+      '上傳客戶訂單、送貨單或發票的 PDF、手機照片，系統抓出單號、品項、數量與金額。錯的會被標出來：金額算不對、統編不符、單號重複都標紅，有疑慮的標黃，人確認後才能匯出。',
+    points: [
+      '虛構單據、固定測試集 63 張：錯了卻沒被標出來的欄位 0 格（PDF、照片都是）',
+      '故意印錯的單據：PDF 31/31 標紅；照片 28/31 標紅，其餘 3 格讀不到的料號標黃請人輸入',
+      '還有黃、紅欄位沒處理就不能入帳；只匯出已確認的單據',
+    ],
+    custom: ['自己的單據版型', 'ERP／會計系統匯入格式', '主檔與檢查規則', 'LINE 拍照上傳', '地端模型'],
+    stack: 'Python · FastAPI · RapidOCR · Claude API（選用）',
+    note: '使用虛構單據的展示版，數字只代表這批測試集，實拍品質與其他版面未驗證。Claude 模式需自備 API 憑證，會把單據影像送到 Anthropic API。',
+    shot: { src: 'demos/docentry-invoice-review.png', alt: '發票核對畫面：右側數量、單價標黃，金額標紅並說明差 120 元，左側原單框出該金額', caption: '核對標紅欄位' },
   },
 ];
 
