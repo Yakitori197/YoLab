@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   LINE_URL, GITHUB_URL, stack, stats, services, repos, repoUrl,
   demos, caseCategories, cases, steps, aboutPoints, skills, faqs, withBase, studio,
-  STATS_AS_OF, packages, PRICING_NOTE,
+  STATS_AS_OF, packages, PRICING_NOTE, outcomes,
 } from '../data/site';
 
 const caseUrl = (slug: string) => withBase(`cases/${slug}/`);
@@ -23,22 +23,18 @@ const repoRow2 = repos.slice(6, 12);
   <section class="hero" id="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="hero-badge">
-          <span class="pulse" />台灣軟體開發工作室 · 不轉包
-        </div>
         <h1 class="hero-title">
           <span>每天 3 小時的</span> <span>Excel 抄寫，</span><br /><span>可以變成</span> <span>10 分鐘。</span>
         </h1>
         <p class="hero-lead">
-          YoLab 是台灣的軟體開發工作室，替中小企業與製造業把重複的人工作業寫成系統。程式碼公開在
-          GitHub，交付附原始碼與文件——不用相信我說的，你可以自己看。
+          把每天重複的抄寫、對帳、轉檔交給系統，省下的時間和人力，留給真正需要人的工作。做過養豬場日報、金屬加工報價、產線檢測，交付附原始碼與文件。
         </p>
         <div class="hero-actions">
           <a class="btn btn-line" href={LINE_URL} target="_blank" rel="noopener">
             <span class="line-badge" aria-hidden="true" />用 LINE 免費諮詢
           </a>
-          <a class="btn btn-ghost" href={GITHUB_URL} target="_blank" rel="noopener">
-            看公開的程式碼 →
+          <a class="btn btn-ghost" href="#projects">
+            看客戶省下多少 ↓
           </a>
         </div>
         <p class="hero-note">首次諮詢不收費 · 1 個工作天內回覆 · 報價前先講清楚範圍</p>
@@ -54,157 +50,24 @@ const repoRow2 = repos.slice(6, 12);
     </div>
   </section>
 
-  <!-- ===== 技術棧跑馬燈 ===== -->
-  <div class="stack-strip" aria-label="使用的技術">
-    <div class="marquee-track marquee-left stack-track" data-marquee>
-      {stackLoop.map((s) => <span>{s}</span>)}
-    </div>
-    <span class="strip-fade" aria-hidden="true" />
-  </div>
-
-  <!-- ===== 數據列 ===== -->
-  <section class="stats" aria-label="關鍵數據">
-    <div class="container stats-grid">
-      <a class="stat stat-link" href={GITHUB_URL} target="_blank" rel="noopener">
-        <div class="stat-num">
-          <span class="count" data-count={stats.repos}>0</span><span class="unit">個</span>
-        </div>
-        <div class="stat-label">公開專案<br /><span class="stat-cta">在 GitHub 查看 ↗</span></div>
-      </a>
-      <a class="stat stat-link" href={GITHUB_URL} target="_blank" rel="noopener">
-        <div class="stat-num">
-          <span class="count" data-count={stats.ci}>0</span><span class="unit">個</span>
-        </div>
-        <div class="stat-label">每次修改自動測試的專案<br /><span class="stat-cta">在 GitHub 查看 ↗</span></div>
-      </a>
-      <a class="stat stat-link" href={withBase('#projects')}>
-        <div class="stat-num">
-          <span class="count" data-count={cases.length}>0</span><span class="unit">個</span>
-        </div>
-        <div class="stat-label">附流程與成果的公開案例<br /><span class="stat-cta">往下看案例 ↓</span></div>
-      </a>
-      <div class="stat stat-green">
-        <div class="stat-ba">
-          <span class="ba-before">3小時</span>
-          <span class="ba-arrow">→</span>
-          <span class="ba-after">10分鐘</span>
-        </div>
-        <div class="stat-label">客戶每日作業時間<br /><span class="stat-muted">畜牧業日報彙整，實際案例</span></div>
-      </div>
-    </div>
-    <p class="container stats-note">GitHub 數字統計至 {STATS_AS_OF}，可在 GitHub 自行查證。</p>
-  </section>
-
-  <!-- ===== 服務項目 ===== -->
-  <section class="services" id="services">
+  <!-- ===== 成果數字 ===== -->
+  <section class="stats" aria-label="客戶省下的時間與人力">
     <div class="container">
-      <div class="sec-head">
-        <div class="sec-tag">SERVICES</div>
-        <h2 class="sec-title">你手上哪一件事最煩，就先從那件開始</h2>
-        <p class="sec-desc">不從技術名詞談起。左邊是客戶最常跟我說的話，右邊是我會做的東西。</p>
-      </div>
-      <ul class="svc-list">
-        {services.map((s) => (
-          <li class="svc-row">
-            <p class="svc-quote">「{s.quote}」</p>
-            <i class="svc-arrow" aria-hidden="true" />
-            <div class="svc-body">
-              <h3>{s.title}</h3>
-              <p>{s.pain}</p>
-              <div class="svc-tech">{s.tech}</div>
+      <p class="stats-kicker">客戶導入後，實際省下的時間與人力</p>
+      <div class="stats-grid">
+        {outcomes.map((o) => (
+          <a class="stat stat-link stat-outcome" href={caseUrl(o.slug)}>
+            <div class="stat-ba">
+              <span class="ba-before">{o.before}</span>
+              <span class="ba-arrow">→</span>
+              <span class="ba-after">{o.after}</span>
             </div>
-          </li>
+            <div class="stat-label">{o.label}<br /><span class="stat-muted">{o.source}</span></div>
+          </a>
         ))}
-      </ul>
-    </div>
-  </section>
-
-  <!-- ===== 開源實驗室 ===== -->
-  <section class="oss" id="opensource">
-    <div class="container oss-head">
-      <div class="oss-intro">
-        <div class="sec-tag sec-tag-green">OPEN SOURCE LAB</div>
-        <h2 class="sec-title">程式碼是公開的，你可以自己去看</h2>
-        <p class="sec-desc">
-          下面每一張卡都是一個真實存在的 repo，不是示意圖。想知道我怎麼寫程式、註解寫不寫、測試有沒有跑，點進去看最快。
-        </p>
-      </div>
-      <a class="btn btn-outline-light" href={GITHUB_URL} target="_blank" rel="noopener">前往 GitHub ↗</a>
-    </div>
-
-    {demos.map((d) => (
-      <div class="container">
-        <article class="demo-card" aria-labelledby={`demo-${d.name}`}>
-          <div class="demo-body">
-            <div class="demo-tags">
-              <span class="demo-badge">作品 Demo</span>
-              <code>{d.name}</code>
-            </div>
-            <h3 id={`demo-${d.name}`}>{d.title}</h3>
-            <p class="demo-summary">{d.summary}</p>
-            <ul class="demo-points">
-              {d.points.map((p) => <li>{p}</li>)}
-            </ul>
-            <div class="demo-custom">
-              <span class="demo-custom-label">可依需求客製</span>
-              <div class="demo-chips">{d.custom.map((c) => <span>{c}</span>)}</div>
-            </div>
-            <div class="demo-foot">
-              <a class="btn btn-primary" href={`${GITHUB_URL}/${d.name}`} target="_blank" rel="noopener">看程式碼與截圖 ↗</a>
-              <span class="demo-stack">{d.stack}</span>
-            </div>
-            <p class="demo-note">{d.note}</p>
-          </div>
-          <figure class="demo-shot">
-            <img src={withBase(d.shot.src)} alt={d.shot.alt} loading="lazy" decoding="async" />
-            <figcaption>{d.shot.caption}</figcaption>
-          </figure>
-        </article>
-      </div>
-    ))}
-
-    <div class="oss-rows">
-      <div class="oss-row">
-        <div class="marquee-track marquee-left oss-track" data-marquee>
-          {[...repoRow1, ...repoRow1].map((r, i) => (
-            <a
-              class="repo"
-              href={repoUrl(r)}
-              target="_blank"
-              rel="noopener"
-              aria-hidden={i >= repoRow1.length ? 'true' : undefined}
-              tabindex={i >= repoRow1.length ? -1 : undefined}
-            >
-              <code>{r.name}</code>
-              <p>{r.desc}</p>
-              <div class="repo-foot">
-                <span class="lang">{r.lang}</span><span class="go">在 GitHub 上看 ↗</span>
-              </div>
-            </a>
-          ))}
-        </div>
-      </div>
-      <div class="oss-row">
-        <div class="marquee-track marquee-right oss-track" data-marquee>
-          {[...repoRow2, ...repoRow2].map((r, i) => (
-            <a
-              class="repo"
-              href={repoUrl(r)}
-              target="_blank"
-              rel="noopener"
-              aria-hidden={i >= repoRow2.length ? 'true' : undefined}
-              tabindex={i >= repoRow2.length ? -1 : undefined}
-            >
-              <code>{r.name}</code>
-              <p>{r.desc}</p>
-              <div class="repo-foot">
-                <span class="lang">{r.lang}</span><span class="go">在 GitHub 上看 ↗</span>
-              </div>
-            </a>
-          ))}
-        </div>
       </div>
     </div>
+    <p class="container stats-note">以上都是實際交付的案例，客戶名稱不公開；點數字看完整案例。</p>
   </section>
 
   <!-- ===== 專案案例 ===== -->
@@ -212,7 +75,7 @@ const repoRow2 = repos.slice(6, 12);
     <div class="container">
       <div class="sec-head">
         <div class="sec-tag">CASE STUDIES</div>
-        <h2 class="sec-title">交付前後長什麼樣，直接放在一起比</h2>
+        <h2 class="sec-title">客戶省下多少，前後直接放在一起比</h2>
         <p class="sec-desc">客戶名稱不公開，只寫產業別與可量化的結果。示意畫面已去識別化。</p>
       </div>
 
@@ -239,6 +102,9 @@ const repoRow2 = repos.slice(6, 12);
                 <span class={c.live ? 'pill-status is-live' : 'pill-status'}>{c.status}</span>
               </div>
               <h3>{c.title}</h3>
+              <div class="case-wins">
+                {c.results.map((r) => <span>{r}</span>)}
+              </div>
             </header>
             <div class="ba">
               <div class="ba-col">
@@ -281,13 +147,55 @@ const repoRow2 = repos.slice(6, 12);
               </div>
             </div>
             <footer class="case-results">
-              {c.results.map((r) => <span>{r}</span>)}
               <a class="case-more" href={caseUrl(c.slug)}>看完整案例 →</a>
             </footer>
           </article>
         ))}
       </div>
       <p class="case-empty" id="caseEmpty" hidden>這個分類目前沒有可公開的案例。</p>
+    </div>
+  </section>
+
+  <!-- ===== 服務項目 ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">SERVICES</div>
+        <h2 class="sec-title">做完之後，你會省下什麼</h2>
+      </div>
+      <ul class="svc-grid">
+        {services.map((s) => (
+          <li class="svc-card">
+            <h3 class="svc-name">{s.title}</h3>
+            <p class="svc-pain">「{s.quote}」</p>
+            <p class="svc-gain"><b>省下</b>{s.gain}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 方案與價格 ===== -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">PRICING</div>
+        <h2 class="sec-title">先算這件事每個月花你多少，再看要花多少</h2>
+        <p class="sec-desc">{PRICING_NOTE}</p>
+      </div>
+
+      <div class="calc" data-calc data-wage="250" data-days="22" data-ratio="80" data-min={packages[0].min} data-max={packages[0].max}>
+        <div class="calc-inputs">
+          <label>幾個人在做這件事？<input type="number" inputmode="decimal" min="0" step="1" value="1" data-calc-people /></label>
+          <label>每人每天花幾小時？<input type="number" inputmode="decimal" min="0" step="0.5" value="2" data-calc-hours /></label>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <div class="calc-row"><span>每月人力成本</span><b data-calc-out-cost>—</b></div>
+          <div class="calc-row calc-row-hi"><span>自動化後每月約省下</span><b data-calc-out-save>—</b></div>
+          <div class="calc-row calc-row-hi"><span>大約幾個月回本</span><b data-calc-out-payback>—</b></div>
+          <p class="calc-note">估算方式：時薪 NT$250、每月 22 天、自動化後省下 8 成，和報表自動化方案（{packages[0].price}）比較。這是估算，不是報價；系統越大費用越高，實際省多少與價格，訪談後寫在報價單裡。</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -310,29 +218,6 @@ const repoRow2 = repos.slice(6, 12);
           </li>
         ))}
       </ol>
-    </div>
-  </section>
-
-  <!-- ===== 方案與價格 ===== -->
-  <section class="pricing" id="pricing">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-tag">PRICING</div>
-        <h2 class="sec-title">先看大概要多少錢、多久</h2>
-        <p class="sec-desc">{PRICING_NOTE}</p>
-      </div>
-      <ul class="price-list">
-        {packages.map((p) => (
-          <li class="price-row">
-            <div class="price-main">
-              <h3>{p.title}</h3>
-              <p>{p.scope}</p>
-            </div>
-            <div class="price-num">{p.price}</div>
-            <div class="price-time">交付 {p.time}</div>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 
@@ -365,6 +250,118 @@ const repoRow2 = repos.slice(6, 12);
               <div class="skill-top"><b>{s.name}</b><span>{s.years}</span></div>
               <p>{s.items}</p>
             </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 技術棧跑馬燈 ===== -->
+  <div class="stack-strip" aria-label="使用的技術">
+    <div class="marquee-track marquee-left stack-track" data-marquee>
+      {stackLoop.map((s) => <span>{s}</span>)}
+    </div>
+    <span class="strip-fade" aria-hidden="true" />
+  </div>
+
+  <!-- ===== 開源實驗室 ===== -->
+  <section class="oss" id="opensource">
+    <div class="container oss-head">
+      <div class="oss-intro">
+        <div class="sec-tag sec-tag-green">OPEN SOURCE LAB</div>
+        <h2 class="sec-title">程式碼是公開的，你可以自己去看</h2>
+        <p class="sec-desc">
+          下面每一張卡都是一個真實存在的 repo，不是示意圖。想知道我怎麼寫程式、註解寫不寫、測試有沒有跑，點進去看最快。
+        </p>
+        <p class="oss-stats">目前 <b>{stats.repos}</b> 個公開專案，其中 <b>{stats.ci}</b> 個每次修改都會自動測試（統計至 {STATS_AS_OF}，可在 GitHub 自行查證）。</p>
+      </div>
+      <a class="btn btn-outline-light" href={GITHUB_URL} target="_blank" rel="noopener">前往 GitHub ↗</a>
+    </div>
+
+    <div class="container">
+      <div class="demo-carousel" data-demo-carousel role="region" aria-roledescription="carousel" aria-label="作品 Demo">
+        <div class="demo-viewport" data-demo-viewport>
+          {demos.map((d, i) => (
+            <article class="demo-card" role="group" aria-roledescription="slide" aria-labelledby={`demo-${d.name}`}>
+            <div class="demo-body">
+              <div class="demo-tags">
+                <span class="demo-badge">作品 Demo</span>
+                <code>{d.name}</code>
+              </div>
+              <h3 id={`demo-${d.name}`}>{d.title}</h3>
+              <p class="demo-summary">{d.summary}</p>
+              <ul class="demo-points">
+                {d.points.map((p) => <li>{p}</li>)}
+              </ul>
+              <div class="demo-custom">
+                <span class="demo-custom-label">可依需求客製</span>
+                <div class="demo-chips">{d.custom.map((c) => <span>{c}</span>)}</div>
+              </div>
+              <div class="demo-foot">
+                <a class="btn btn-primary" href={`${GITHUB_URL}/${d.name}`} target="_blank" rel="noopener">看程式碼與截圖 ↗</a>
+                <span class="demo-stack">{d.stack}</span>
+              </div>
+              <p class="demo-note">{d.note}</p>
+            </div>
+            <figure class="demo-shot">
+              <img src={withBase(d.shot.src)} alt={d.shot.alt} loading="lazy" decoding="async" />
+              <figcaption>{d.shot.caption}</figcaption>
+            </figure>
+            </article>
+          ))}
+        </div>
+        {demos.length > 1 && (
+          <div class="demo-nav">
+            <button class="demo-arrow" type="button" data-demo-prev aria-label="上一個作品">‹</button>
+            <div class="demo-dots">
+              {demos.map((d, i) => (
+                <button type="button" class="demo-dot" data-demo-dot={i} aria-label={`顯示${d.title}`} />
+              ))}
+            </div>
+            <button class="demo-arrow" type="button" data-demo-next aria-label="下一個作品">›</button>
+          </div>
+        )}
+      </div>
+    </div>
+
+    <div class="oss-rows">
+      <div class="oss-row">
+        <div class="marquee-track marquee-left oss-track" data-marquee>
+          {[...repoRow1, ...repoRow1].map((r, i) => (
+            <a
+              class="repo"
+              href={repoUrl(r)}
+              target="_blank"
+              rel="noopener"
+              aria-hidden={i >= repoRow1.length ? 'true' : undefined}
+              tabindex={i >= repoRow1.length ? -1 : undefined}
+            >
+              <code>{r.name}</code>
+              <p>{r.desc}</p>
+              <div class="repo-foot">
+                <span class="lang">{r.lang}</span><span class="go">在 GitHub 上看 ↗</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div class="oss-row">
+        <div class="marquee-track marquee-right oss-track" data-marquee>
+          {[...repoRow2, ...repoRow2].map((r, i) => (
+            <a
+              class="repo"
+              href={repoUrl(r)}
+              target="_blank"
+              rel="noopener"
+              aria-hidden={i >= repoRow2.length ? 'true' : undefined}
+              tabindex={i >= repoRow2.length ? -1 : undefined}
+            >
+              <code>{r.name}</code>
+              <p>{r.desc}</p>
+              <div class="repo-foot">
+                <span class="lang">{r.lang}</span><span class="go">在 GitHub 上看 ↗</span>
+              </div>
+            </a>
           ))}
         </div>
       </div>

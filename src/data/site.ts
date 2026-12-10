@@ -29,12 +29,20 @@ export const FORM_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLScYU3SUb4xVANasS9cO1t3t267NSpO1oTtqXOTuNGhVoNNZpA/viewform';
 
 export const nav = [
+  { href: '#projects', label: '客戶案例' },
   { href: '#services', label: '服務項目' },
-  { href: '#opensource', label: '開源實驗室' },
-  { href: '#projects', label: '專案案例' },
+  { href: '#pricing', label: '費用試算' },
   { href: '#process', label: '合作流程' },
-  { href: '#pricing', label: '方案與價格' },
+  { href: '#opensource', label: '公開作品' },
   { href: '#faq', label: '常見問題' },
+];
+
+/** 首屏下方的成果數字：只放已查證的實際交付案例（數字與 cases[].results 一致） */
+export const outcomes = [
+  { before: '3 小時', after: '10 分鐘', label: '每日報表彙整', source: '養豬畜牧 · 12 個場區', slug: 'multi-farm-production' },
+  { before: '40 分', after: '5 分', label: '每筆報價製作', source: '金屬加工', slug: 'quote-automation' },
+  { before: '2 人', after: '0 人', label: '產線全檢人力', source: '製造業品管', slug: 'ccd-inspection' },
+  { before: '5 天', after: '40 分', label: '1,200 份文件處理', source: '文件批次處理', slug: 'batch-extract' },
 ];
 
 /** 頂部公告條跑馬燈 */
@@ -89,6 +97,8 @@ export interface Service {
   quote: string;
   title: string;
   pain: string;
+  /** 做完之後省下什麼（不寫未查證的數字） */
+  gain: string;
   tech: string;
 }
 
@@ -97,36 +107,42 @@ export const services: Service[] = [
     quote: '月底要開五個 Excel 互相對數字',
     title: '客製化內部系統',
     pain: '表單、審核、庫存不必再開五個 Excel 互相對數字，同一套系統裡就查得到。',
+    gain: '月底對帳、追資料的加班',
     tech: 'FastAPI · PostgreSQL · TypeScript',
   },
   {
     quote: '每天早上都在抄同一份東西',
     title: '流程自動化',
     pain: '每天固定要做的抄寫、轉檔、寄報表，改成排程在你上班前跑完。',
+    gain: '每天固定的抄寫、轉檔人力',
     tech: 'Python · GitHub Actions · Docker',
   },
   {
     quote: '資料散在三個網站跟一個資料庫',
     title: '爬蟲與資料整合',
     pain: '供應商網站、公開資料、內部資料庫散在各處，整成一張真的能用的表。',
+    gain: '每天開好幾個網站複製貼上的時間',
     tech: 'Playwright · Pandas · SQLite',
   },
   {
     quote: '老闆要數字，我只能等月底彙整',
     title: '企業報表儀表板',
     pain: '老闆想看的數字打開網頁就有，不用等月底有人手動彙整。',
+    gain: '等人彙整報表的那幾天',
     tech: 'FastAPI · Astro · Chart',
   },
   {
     quote: '出事了要有人剛好去看才知道',
     title: 'LINE / Discord Bot',
     pain: '異常、進度、日報主動推到群組，不必有人記得每天去查一次。',
+    gain: '專人每天盯著查的時間',
     tech: 'LINE Bot SDK · Discord.py',
   },
   {
     quote: '怕做完工程師就找不到人',
     title: '系統維護與交接',
     pain: '交付附原始碼與文件，上線後仍能回報問題；要換人接手也交得出去。',
+    gain: '找不到人修、換人重做的風險',
     tech: 'Docs · Caddy · 監控',
   },
 ];
@@ -520,7 +536,7 @@ export const studio = {
 
 export const aboutPoints = [
   { title: '直接對接', desc: '談需求的人就是寫程式的人，不必轉述兩次。' },
-  { title: '不轉包', desc: '不外派、不轉手給第三方，程式由我自己寫。' },
+  { title: '不外包', desc: '不外派、不轉手給第三方，程式由我自己寫。' },
   { title: '公開程式碼', desc: '工具與作品的程式碼公開在 GitHub，寫得好不好你自己判斷。' },
   { title: '會說做不到', desc: '吃不下的時程與範圍會當面講，不先接再拖。' },
 ];
@@ -540,11 +556,11 @@ export const skills = [
 export const PRICING_NOTE = '實際報價依需求範圍而定，訪談後會寫成書面範圍與報價。第一次諮詢免費。';
 
 export const packages = [
-  { title: 'Excel／報表自動化', scope: '單一流程，例如每日彙整、轉檔、寄報表', price: 'NT$5,000–30,000', time: '3 天–2 週' },
-  { title: '網頁資料擷取＋通知', scope: '定時擷取網頁資料，變動時推到 LINE 或 Discord', price: 'NT$8,000–30,000', time: '1–3 週' },
-  { title: 'LINE 查詢／通知機器人', scope: '查詢資料、異常與日報主動推播', price: 'NT$15,000–50,000', time: '2–4 週' },
-  { title: '小型客製系統', scope: '單一流程、單一工廠，例如工單或品檢紀錄', price: 'NT$50,000–150,000', time: '1–2 個月' },
-  { title: '完整客製系統', scope: '多角色、多廠區、串接設備；先做付費需求訪談', price: 'NT$150,000 起', time: '2–3 個月' },
+  { title: 'Excel／報表自動化', scope: '單一流程，例如每日彙整、轉檔、寄報表', price: 'NT$5,000–30,000', time: '3 天–2 週', min: 5000, max: 30000 },
+  { title: '網頁資料擷取＋通知', scope: '定時擷取網頁資料，變動時推到 LINE 或 Discord', price: 'NT$8,000–30,000', time: '1–3 週', min: 8000, max: 30000 },
+  { title: 'LINE 查詢／通知機器人', scope: '查詢資料、異常與日報主動推播', price: 'NT$15,000–50,000', time: '2–4 週', min: 15000, max: 50000 },
+  { title: '小型客製系統', scope: '單一流程、單一工廠，例如工單或品檢紀錄', price: 'NT$50,000–150,000', time: '1–2 個月', min: 50000, max: 150000 },
+  { title: '完整客製系統', scope: '多角色、多廠區、串接設備；先做付費需求訪談', price: 'NT$150,000 起', time: '2–3 個月', min: 150000, max: 0 },
 ];
 
 export const faqs = [

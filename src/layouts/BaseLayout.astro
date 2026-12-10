@@ -134,6 +134,7 @@ const faqPageSchema = {
 
     <nav class="navbar" id="navbar">
       <div class="container nav-inner">
+        <div class="brand-wrap">
         <a class="brand" href={BASE} aria-label="YoLab 首頁">
           <img class="brand-mark" src={asset('logo-y.png')} alt="YoLab" width="34" height="34" />
           <img
@@ -148,6 +149,8 @@ const faqPageSchema = {
             <span class="brand-sub">軟體開發工作室</span>
           </span>
         </a>
+        <span class="nav-badge"><span class="pulse" aria-hidden="true"></span>台灣 · 不外包</span>
+        </div>
 
         <div class="nav-links" id="navLinks">
           {nav.map((n) => <a href={withBase(n.href)}>{n.label}</a>)}
@@ -208,8 +211,8 @@ const faqPageSchema = {
         </div>
         <div class="footer-col">
           <h4>了解 YoLab</h4>
-          <a href={withBase('#opensource')}>開源實驗室</a>
-          <a href={withBase('#projects')}>專案案例</a>
+          <a href={withBase('#opensource')}>公開作品</a>
+          <a href={withBase('#projects')}>客戶案例</a>
           <a href={withBase('#process')}>合作流程</a>
           <a href={withBase('#about')}>關於 YoLab</a>
         </div>
