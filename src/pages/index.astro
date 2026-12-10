@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   LINE_URL, GITHUB_URL, stack, stats, services, repos, repoUrl,
   demos, caseCategories, cases, steps, aboutPoints, skills, faqs, withBase, studio,
-  STATS_AS_OF, packages, PRICING_NOTE,
+  STATS_AS_OF, packages, PRICING_NOTE, outcomes,
 } from '../data/site';
 
 const caseUrl = (slug: string) => withBase(`cases/${slug}/`);
@@ -30,15 +30,14 @@ const repoRow2 = repos.slice(6, 12);
           <span>每天 3 小時的</span> <span>Excel 抄寫，</span><br /><span>可以變成</span> <span>10 分鐘。</span>
         </h1>
         <p class="hero-lead">
-          YoLab 是台灣的軟體開發工作室，替中小企業與製造業把重複的人工作業寫成系統。程式碼公開在
-          GitHub，交付附原始碼與文件——不用相信我說的，你可以自己看。
+          把每天重複的抄寫、對帳、轉檔交給系統，省下的時間和人力，留給真正需要人的工作。做過養豬場日報、金屬加工報價、產線檢測，交付附原始碼與文件。
         </p>
         <div class="hero-actions">
           <a class="btn btn-line" href={LINE_URL} target="_blank" rel="noopener">
             <span class="line-badge" aria-hidden="true" />用 LINE 免費諮詢
           </a>
-          <a class="btn btn-ghost" href={GITHUB_URL} target="_blank" rel="noopener">
-            看公開的程式碼 →
+          <a class="btn btn-ghost" href="#projects">
+            看客戶省下多少 ↓
           </a>
         </div>
         <p class="hero-note">首次諮詢不收費 · 1 個工作天內回覆 · 報價前先講清楚範圍</p>
@@ -54,45 +53,110 @@ const repoRow2 = repos.slice(6, 12);
     </div>
   </section>
 
-  <!-- ===== 技術棧跑馬燈 ===== -->
-  <div class="stack-strip" aria-label="使用的技術">
-    <div class="marquee-track marquee-left stack-track" data-marquee>
-      {stackLoop.map((s) => <span>{s}</span>)}
-    </div>
-    <span class="strip-fade" aria-hidden="true" />
-  </div>
-
-  <!-- ===== 數據列 ===== -->
-  <section class="stats" aria-label="關鍵數據">
-    <div class="container stats-grid">
-      <a class="stat stat-link" href={GITHUB_URL} target="_blank" rel="noopener">
-        <div class="stat-num">
-          <span class="count" data-count={stats.repos}>0</span><span class="unit">個</span>
-        </div>
-        <div class="stat-label">公開專案<br /><span class="stat-cta">在 GitHub 查看 ↗</span></div>
-      </a>
-      <a class="stat stat-link" href={GITHUB_URL} target="_blank" rel="noopener">
-        <div class="stat-num">
-          <span class="count" data-count={stats.ci}>0</span><span class="unit">個</span>
-        </div>
-        <div class="stat-label">每次修改自動測試的專案<br /><span class="stat-cta">在 GitHub 查看 ↗</span></div>
-      </a>
-      <a class="stat stat-link" href={withBase('#projects')}>
-        <div class="stat-num">
-          <span class="count" data-count={cases.length}>0</span><span class="unit">個</span>
-        </div>
-        <div class="stat-label">附流程與成果的公開案例<br /><span class="stat-cta">往下看案例 ↓</span></div>
-      </a>
-      <div class="stat stat-green">
-        <div class="stat-ba">
-          <span class="ba-before">3小時</span>
-          <span class="ba-arrow">→</span>
-          <span class="ba-after">10分鐘</span>
-        </div>
-        <div class="stat-label">客戶每日作業時間<br /><span class="stat-muted">畜牧業日報彙整，實際案例</span></div>
+  <!-- ===== 成果數字 ===== -->
+  <section class="stats" aria-label="客戶省下的時間與人力">
+    <div class="container">
+      <p class="stats-kicker">客戶導入後，實際省下的時間與人力</p>
+      <div class="stats-grid">
+        {outcomes.map((o) => (
+          <a class="stat stat-link stat-outcome" href={caseUrl(o.slug)}>
+            <div class="stat-ba">
+              <span class="ba-before">{o.before}</span>
+              <span class="ba-arrow">→</span>
+              <span class="ba-after">{o.after}</span>
+            </div>
+            <div class="stat-label">{o.label}<br /><span class="stat-muted">{o.source}</span></div>
+          </a>
+        ))}
       </div>
     </div>
-    <p class="container stats-note">GitHub 數字統計至 {STATS_AS_OF}，可在 GitHub 自行查證。</p>
+    <p class="container stats-note">以上都是實際交付的案例，客戶名稱不公開；點數字看完整案例。</p>
+  </section>
+
+  <!-- ===== 專案案例 ===== -->
+  <section class="cases" id="projects">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">CASE STUDIES</div>
+        <h2 class="sec-title">客戶省下多少，前後直接放在一起比</h2>
+        <p class="sec-desc">客戶名稱不公開，只寫產業別與可量化的結果。示意畫面已去識別化。</p>
+      </div>
+
+      <div class="case-tabs" role="tablist" aria-label="案例分類">
+        {visibleCategories.map((c, i) => (
+          <button
+            class={i === 0 ? 'tab is-active' : 'tab'}
+            data-filter={c.key}
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="case-grid" id="caseGrid">
+        {cases.map((c) => (
+          <article class="case reveal" data-category={c.category}>
+            <header class="case-head">
+              <div class="case-tags">
+                <span class="pill">{c.industry}</span>
+                <span class="pill pill-blue">{c.categoryLabel}</span>
+                <span class={c.live ? 'pill-status is-live' : 'pill-status'}>{c.status}</span>
+              </div>
+              <h3>{c.title}</h3>
+              <div class="case-wins">
+                {c.results.map((r) => <span>{r}</span>)}
+              </div>
+            </header>
+            <div class="ba">
+              <div class="ba-col">
+                <div class="ba-label"><i />BEFORE · 原本的做法</div>
+                <div class="mock">
+                  <div class="mock-bar"><span class="xls" />{c.beforeFile}</div>
+                  <div class="sheet">
+                    <span class="sh sh-idx" />
+                    {['A', 'B', 'C', 'D'].map((h) => <span class="sh sh-head">{h}</span>)}
+                    <span class="sh sh-idx">1</span>
+                    {c.sheet.head.map((h) => <span class="sh">{h}</span>)}
+                    {c.sheet.rows.map((row, ri) => (
+                      <>
+                        <span class="sh sh-idx">{ri + 2}</span>
+                        {row.map((cell) => (
+                          <span class={cell.warn ? 'sh sh-warn' : 'sh'}>{cell.t}</span>
+                        ))}
+                      </>
+                    ))}
+                  </div>
+                </div>
+                <p class="ba-text">{c.before}</p>
+              </div>
+              <div class="ba-col">
+                <div class="ba-label ba-label-after"><i />AFTER · 交付後</div>
+                <div class="mock mock-app">
+                  <div class="mock-bar mock-bar-app"><span class="app-dot" />{c.afterFile}</div>
+                  <div class="mini">
+                    <div class="mini-kpis">
+                      <span>{c.kpis[0]}</span><span>{c.kpis[1]}</span>
+                    </div>
+                    <div class="mini-chart">
+                      {c.bars.map((h, i) => (
+                        <i class={i % 3 === 2 ? 'hi' : undefined} style={`height:${h}%`} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <p class="ba-text">{c.after}</p>
+              </div>
+            </div>
+            <footer class="case-results">
+              <a class="case-more" href={caseUrl(c.slug)}>看完整案例 →</a>
+            </footer>
+          </article>
+        ))}
+      </div>
+      <p class="case-empty" id="caseEmpty" hidden>這個分類目前沒有可公開的案例。</p>
+    </div>
   </section>
 
   <!-- ===== 服務項目 ===== -->
@@ -100,8 +164,8 @@ const repoRow2 = repos.slice(6, 12);
     <div class="container">
       <div class="sec-head">
         <div class="sec-tag">SERVICES</div>
-        <h2 class="sec-title">你手上哪一件事最煩，就先從那件開始</h2>
-        <p class="sec-desc">不從技術名詞談起。左邊是客戶最常跟我說的話，右邊是我會做的東西。</p>
+        <h2 class="sec-title">做完之後，你會省下什麼</h2>
+        <p class="sec-desc">左邊是客戶最常跟我說的話，右邊是我做的東西，以及做完之後省下來的。</p>
       </div>
       <ul class="svc-list">
         {services.map((s) => (
@@ -111,13 +175,125 @@ const repoRow2 = repos.slice(6, 12);
             <div class="svc-body">
               <h3>{s.title}</h3>
               <p>{s.pain}</p>
-              <div class="svc-tech">{s.tech}</div>
+              <div class="svc-gain"><b>省下</b>{s.gain}</div>
             </div>
           </li>
         ))}
       </ul>
     </div>
   </section>
+
+  <!-- ===== 方案與價格 ===== -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">PRICING</div>
+        <h2 class="sec-title">先算這件事每個月花你多少，再看要花多少</h2>
+        <p class="sec-desc">{PRICING_NOTE}</p>
+      </div>
+
+      <div class="calc" data-calc>
+        <div class="calc-inputs">
+          <label>幾個人在做這件事<input type="number" inputmode="decimal" min="0" step="1" value="1" data-calc-people /></label>
+          <label>每人每天花幾小時<input type="number" inputmode="decimal" min="0" step="0.5" value="2" data-calc-hours /></label>
+          <label>平均時薪（NT$）<input type="number" inputmode="decimal" min="0" step="10" value="250" data-calc-wage /></label>
+          <label>每月工作天數<input type="number" inputmode="decimal" min="0" max="31" step="1" value="22" data-calc-days /></label>
+          <label>預估可省下的比例（%）<input type="number" inputmode="decimal" min="0" max="100" step="5" value="80" data-calc-ratio /></label>
+          <label>想做的方案
+            <select data-calc-pkg>
+              {packages.map((p, i) => (
+                <option value={i} data-min={p.min} data-max={p.max} selected={i === 0}>{p.title}（{p.price}）</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <div class="calc-row"><span>每月花在這件事的時間</span><b data-calc-out-hours>—</b></div>
+          <div class="calc-row"><span>每月人力成本</span><b data-calc-out-cost>—</b></div>
+          <div class="calc-row calc-row-hi"><span>自動化後每月約省下</span><b data-calc-out-save>—</b></div>
+          <div class="calc-row calc-row-hi"><span>大約幾個月回本</span><b data-calc-out-payback>—</b></div>
+          <p class="calc-note">這是你自己輸入數字算出的估算，不是報價，也不是保證。預設值只是範例，請換成你們的實際情況；可省下的比例要看流程，訪談後我會寫在報價單裡。</p>
+        </div>
+      </div>
+      <ul class="price-list">
+        {packages.map((p) => (
+          <li class="price-row">
+            <div class="price-main">
+              <h3>{p.title}</h3>
+              <p>{p.scope}</p>
+            </div>
+            <div class="price-num">{p.price}</div>
+            <div class="price-time">交付 {p.time}</div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 合作流程 ===== -->
+  <section class="process" id="process">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">PROCESS</div>
+        <h2 class="sec-title">從第一次聊到上線之後，都寫清楚</h2>
+        <p class="sec-desc">每一步要花多久、你要做什麼、我交出什麼，事前就講明白。</p>
+      </div>
+      <ol class="timeline" id="timeline">
+        {steps.map((s, i) => (
+          <li class={i === steps.length - 1 ? 'step step-last reveal' : 'step reveal'}>
+            <span class="step-node" aria-hidden="true" />
+            <div class="step-no">{s.no}</div>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+            <div class={s.green ? 'step-meta step-meta-green' : 'step-meta'}>{s.meta}</div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 關於 ===== -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-copy">
+        <div class="sec-tag">ABOUT</div>
+        <h2 class="sec-title">談需求的人，就是動手寫的人</h2>
+        <p class="sec-desc">從談需求到上線都是同一個窗口：需求不會傳話傳歪，也不會做到一半換人接手。</p>
+        <ul class="about-points">
+          {aboutPoints.map((p) => (
+            <li>
+              <span class="ap-dot" aria-hidden="true" />
+              <div><b>{p.title}</b><p>{p.desc}</p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="about-side">
+        <dl class="facts">
+          <div><dt>成立</dt><dd class="facts-year">{studio.founded} 年</dd></div>
+          <div><dt>服務地區</dt><dd>{studio.areas.join('、')}</dd></div>
+          <div class="facts-wide"><dt>合作過的客戶</dt><dd>{studio.clients}</dd></div>
+        </dl>
+        <div class="skills">
+          <h3 class="skills-title">技術專長</h3>
+          {skills.map((s) => (
+            <div class="skill">
+              <div class="skill-top"><b>{s.name}</b><span>{s.years}</span></div>
+              <p>{s.items}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 技術棧跑馬燈 ===== -->
+  <div class="stack-strip" aria-label="使用的技術">
+    <div class="marquee-track marquee-left stack-track" data-marquee>
+      {stackLoop.map((s) => <span>{s}</span>)}
+    </div>
+    <span class="strip-fade" aria-hidden="true" />
+  </div>
 
   <!-- ===== 開源實驗室 ===== -->
   <section class="oss" id="opensource">
@@ -128,6 +304,7 @@ const repoRow2 = repos.slice(6, 12);
         <p class="sec-desc">
           下面每一張卡都是一個真實存在的 repo，不是示意圖。想知道我怎麼寫程式、註解寫不寫、測試有沒有跑，點進去看最快。
         </p>
+        <p class="oss-stats">目前 <b>{stats.repos}</b> 個公開專案，其中 <b>{stats.ci}</b> 個每次修改都會自動測試（統計至 {STATS_AS_OF}，可在 GitHub 自行查證）。</p>
       </div>
       <a class="btn btn-outline-light" href={GITHUB_URL} target="_blank" rel="noopener">前往 GitHub ↗</a>
     </div>
@@ -216,170 +393,6 @@ const repoRow2 = repos.slice(6, 12);
                 <span class="lang">{r.lang}</span><span class="go">在 GitHub 上看 ↗</span>
               </div>
             </a>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 專案案例 ===== -->
-  <section class="cases" id="projects">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-tag">CASE STUDIES</div>
-        <h2 class="sec-title">交付前後長什麼樣，直接放在一起比</h2>
-        <p class="sec-desc">客戶名稱不公開，只寫產業別與可量化的結果。示意畫面已去識別化。</p>
-      </div>
-
-      <div class="case-tabs" role="tablist" aria-label="案例分類">
-        {visibleCategories.map((c, i) => (
-          <button
-            class={i === 0 ? 'tab is-active' : 'tab'}
-            data-filter={c.key}
-            role="tab"
-            aria-selected={i === 0 ? 'true' : 'false'}
-          >
-            {c.label}
-          </button>
-        ))}
-      </div>
-
-      <div class="case-grid" id="caseGrid">
-        {cases.map((c) => (
-          <article class="case reveal" data-category={c.category}>
-            <header class="case-head">
-              <div class="case-tags">
-                <span class="pill">{c.industry}</span>
-                <span class="pill pill-blue">{c.categoryLabel}</span>
-                <span class={c.live ? 'pill-status is-live' : 'pill-status'}>{c.status}</span>
-              </div>
-              <h3>{c.title}</h3>
-            </header>
-            <div class="ba">
-              <div class="ba-col">
-                <div class="ba-label"><i />BEFORE · 原本的做法</div>
-                <div class="mock">
-                  <div class="mock-bar"><span class="xls" />{c.beforeFile}</div>
-                  <div class="sheet">
-                    <span class="sh sh-idx" />
-                    {['A', 'B', 'C', 'D'].map((h) => <span class="sh sh-head">{h}</span>)}
-                    <span class="sh sh-idx">1</span>
-                    {c.sheet.head.map((h) => <span class="sh">{h}</span>)}
-                    {c.sheet.rows.map((row, ri) => (
-                      <>
-                        <span class="sh sh-idx">{ri + 2}</span>
-                        {row.map((cell) => (
-                          <span class={cell.warn ? 'sh sh-warn' : 'sh'}>{cell.t}</span>
-                        ))}
-                      </>
-                    ))}
-                  </div>
-                </div>
-                <p class="ba-text">{c.before}</p>
-              </div>
-              <div class="ba-col">
-                <div class="ba-label ba-label-after"><i />AFTER · 交付後</div>
-                <div class="mock mock-app">
-                  <div class="mock-bar mock-bar-app"><span class="app-dot" />{c.afterFile}</div>
-                  <div class="mini">
-                    <div class="mini-kpis">
-                      <span>{c.kpis[0]}</span><span>{c.kpis[1]}</span>
-                    </div>
-                    <div class="mini-chart">
-                      {c.bars.map((h, i) => (
-                        <i class={i % 3 === 2 ? 'hi' : undefined} style={`height:${h}%`} />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <p class="ba-text">{c.after}</p>
-              </div>
-            </div>
-            <footer class="case-results">
-              {c.results.map((r) => <span>{r}</span>)}
-              <a class="case-more" href={caseUrl(c.slug)}>看完整案例 →</a>
-            </footer>
-          </article>
-        ))}
-      </div>
-      <p class="case-empty" id="caseEmpty" hidden>這個分類目前沒有可公開的案例。</p>
-    </div>
-  </section>
-
-  <!-- ===== 合作流程 ===== -->
-  <section class="process" id="process">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-tag">PROCESS</div>
-        <h2 class="sec-title">從第一次聊到上線之後，都寫清楚</h2>
-        <p class="sec-desc">每一步要花多久、你要做什麼、我交出什麼，事前就講明白。</p>
-      </div>
-      <ol class="timeline" id="timeline">
-        {steps.map((s, i) => (
-          <li class={i === steps.length - 1 ? 'step step-last reveal' : 'step reveal'}>
-            <span class="step-node" aria-hidden="true" />
-            <div class="step-no">{s.no}</div>
-            <h3>{s.title}</h3>
-            <p>{s.desc}</p>
-            <div class={s.green ? 'step-meta step-meta-green' : 'step-meta'}>{s.meta}</div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- ===== 方案與價格 ===== -->
-  <section class="pricing" id="pricing">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-tag">PRICING</div>
-        <h2 class="sec-title">先看大概要多少錢、多久</h2>
-        <p class="sec-desc">{PRICING_NOTE}</p>
-      </div>
-      <ul class="price-list">
-        {packages.map((p) => (
-          <li class="price-row">
-            <div class="price-main">
-              <h3>{p.title}</h3>
-              <p>{p.scope}</p>
-            </div>
-            <div class="price-num">{p.price}</div>
-            <div class="price-time">交付 {p.time}</div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <!-- ===== 關於 ===== -->
-  <section class="about" id="about">
-    <div class="container about-grid">
-      <div class="about-copy">
-        <div class="sec-tag">ABOUT</div>
-        <h2 class="sec-title">談需求的人，就是動手寫的人</h2>
-        <p class="sec-desc">從談需求到上線都是同一個窗口：需求不會傳話傳歪，也不會做到一半換人接手。</p>
-        <ul class="about-points">
-          {aboutPoints.map((p) => (
-            <li>
-              <span class="ap-dot" aria-hidden="true" />
-              <div><b>{p.title}</b><p>{p.desc}</p></div>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div class="about-side">
-        <dl class="facts">
-          <div><dt>成立</dt><dd class="facts-year">{studio.founded} 年</dd></div>
-          <div><dt>服務地區</dt><dd>{studio.areas.join('、')}</dd></div>
-          <div class="facts-wide"><dt>合作過的客戶</dt><dd>{studio.clients}</dd></div>
-        </dl>
-        <div class="skills">
-          <h3 class="skills-title">技術專長</h3>
-          {skills.map((s) => (
-            <div class="skill">
-              <div class="skill-top"><b>{s.name}</b><span>{s.years}</span></div>
-              <p>{s.items}</p>
-            </div>
           ))}
         </div>
       </div>

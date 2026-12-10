@@ -726,3 +726,38 @@ code { font-family: var(--mono); }
     .demo-card { grid-template-columns: 1fr; gap: 28px; padding: 24px; }
     .demo-card h3 { font-size: 22px; }
 }
+
+/* ---------- 2026-12 改版：先講結果 ---------- */
+.stats-kicker { margin-bottom: 16px; font-size: 15px; font-weight: 700; color: var(--text); }
+.stat-outcome .ba-before { font-size: 22px; }
+.svc-gain { display: flex; gap: 8px; align-items: baseline; margin: 10px 0 0 20px; font-size: 14.5px; line-height: 1.7; color: var(--green); font-weight: 600; }
+.svc-gain b { flex: none; font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--green-soft); color: var(--green); }
+.case-wins { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.case-wins span { font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--green-soft); color: var(--green); }
+.oss-stats { margin-top: 12px; font-size: 14px; color: #a0aec0; }
+.oss-stats b { color: #fff; }
+.calc {
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px;
+    margin-bottom: 36px; padding: clamp(20px, 3vw, 32px);
+    border: 1px solid var(--border); border-radius: var(--r-xl); background: var(--card);
+}
+.calc-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.calc-inputs label { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--text-2); }
+.calc-inputs label:last-child { grid-column: 1 / -1; }
+.calc-inputs input, .calc-inputs select {
+    width: 100%; padding: 10px 12px; font: inherit; font-size: 16px; font-weight: 500; color: var(--text);
+    border: 1px solid var(--border); border-radius: var(--r-md); background: var(--bg);
+}
+.calc-inputs input:focus, .calc-inputs select:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.calc-out { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: var(--r-lg); background: var(--bg-soft); }
+.calc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14.5px; color: var(--text-2); }
+.calc-row b { font-family: var(--mono); font-size: 18px; color: var(--text); white-space: nowrap; }
+.calc-row-hi b { font-size: 22px; color: var(--green); }
+.calc-note { margin-top: 6px; font-size: 12.5px; line-height: 1.7; color: var(--text-3); }
+@media (max-width: 900px) {
+    .calc { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+    .calc-inputs { gap: 12px; }
+    .calc-inputs label { font-size: 12.5px; }
+}

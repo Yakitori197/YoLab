@@ -105,6 +105,34 @@
         });
     })();
 
+    /* ---------- 費用試算:人數 × 時數 × 天數 × 時薪,再和方案價格比較回本月數 ---------- */
+    (function calc() {
+        var root = $("[data-calc]");
+        if (!root) return;
+        function q(s) { return root.querySelector(s); }
+        function num(el) { var v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; }
+        function money(v) { return "NT$" + Math.round(v).toLocaleString("zh-TW"); }
+        function months(v) { return v < 10 ? (Math.round(Math.max(v, 0.1) * 10) / 10) : Math.round(v); }
+        var ins = { people: q("[data-calc-people]"), hours: q("[data-calc-hours]"), wage: q("[data-calc-wage]"), days: q("[data-calc-days]"), ratio: q("[data-calc-ratio]"), pkg: q("[data-calc-pkg]") };
+        function update() {
+            var hours = num(ins.people) * num(ins.hours) * Math.min(num(ins.days), 31);
+            var cost = hours * num(ins.wage);
+            var save = cost * Math.min(num(ins.ratio), 100) / 100;
+            var opt = ins.pkg.options[ins.pkg.selectedIndex];
+            var min = Number(opt.getAttribute("data-min")) || 0, max = Number(opt.getAttribute("data-max")) || 0;
+            q("[data-calc-out-hours]").textContent = (Math.round(hours * 10) / 10).toLocaleString("zh-TW") + " 小時";
+            q("[data-calc-out-cost]").textContent = money(cost);
+            q("[data-calc-out-save]").textContent = money(save);
+            var pb;
+            if (save <= 0) pb = "—";
+            else if (max > 0) pb = "約 " + months(min / save) + "–" + months(max / save) + " 個月";
+            else pb = "約 " + months(min / save) + " 個月起";
+            q("[data-calc-out-payback]").textContent = pb;
+        }
+        Object.keys(ins).forEach(function (k) { ins[k].addEventListener("input", update); ins[k].addEventListener("change", update); });
+        update();
+    })();
+
     /* ---------- 作品 Demo 輪播:每 6 秒自動換下一張;滑鼠移入、聚焦、觸控時暫停;可左右滑動 ---------- */
     (function demoCarousel() {
         $$("[data-demo-carousel]").forEach(function (root) {
