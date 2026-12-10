@@ -156,8 +156,6 @@ export interface DemoShot {
   src: string;
   alt: string;
   caption: string;
-  /** 手機截圖：窄版、疊在桌面截圖右下角 */
-  mobile?: boolean;
 }
 
 export interface Demo {
@@ -168,7 +166,8 @@ export interface Demo {
   custom: string[];
   stack: string;
   note: string;
-  shots: [DemoShot, DemoShot];
+  /** 只放電腦版畫面：手機截圖並排太擠，客戶也不需要 */
+  shot: DemoShot;
 }
 
 /**
@@ -189,10 +188,7 @@ export const demos: Demo[] = [
     custom: ['工單欄位與簽核流程', '良率、不良排行、交期報表', '既有 Excel 表頭與檢查規則', 'AOI 或其他設備串接'],
     stack: 'FastAPI · PostgreSQL · React',
     note: '使用虛構資料的展示版，程式碼與啟動步驟都在 GitHub。',
-    shots: [
-      { src: 'demos/workorder-orders.png', alt: '工單列表，顯示站別、交期、良率與狀態', caption: '工單列表' },
-      { src: 'demos/workorder-inspection.png', alt: '手機畫面的品檢紀錄與工單歷程', caption: '手機品檢', mobile: true },
-    ],
+    shot: { src: 'demos/workorder-orders.png', alt: '工單列表，顯示站別、交期、良率與狀態', caption: '工單列表' },
   },
 ];
 

@@ -155,14 +155,10 @@ const repoRow2 = repos.slice(6, 12);
             </div>
             <p class="demo-note">{d.note}</p>
           </div>
-          <div class="demo-shots">
-            {d.shots.map((s) => (
-              <figure class={s.mobile ? 'demo-shot is-mobile' : 'demo-shot'}>
-                <img src={withBase(s.src)} alt={s.alt} loading="lazy" decoding="async" />
-                <figcaption>{s.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+          <figure class="demo-shot">
+            <img src={withBase(d.shot.src)} alt={d.shot.alt} loading="lazy" decoding="async" />
+            <figcaption>{d.shot.caption}</figcaption>
+          </figure>
         </article>
       </div>
     ))}
