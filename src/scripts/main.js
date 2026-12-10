@@ -128,6 +128,8 @@
             else if (max > 0) pb = "約 " + months(min / save) + "–" + months(max / save) + " 個月";
             else pb = "約 " + months(min / save) + " 個月起";
             q("[data-calc-out-payback]").textContent = pb;
+            q("[data-calc-out-time]").textContent = opt.getAttribute("data-time") || "—";
+            q("[data-calc-out-scope]").textContent = opt.getAttribute("data-scope") ? "適合：" + opt.getAttribute("data-scope") : "";
         }
         Object.keys(ins).forEach(function (k) { ins[k].addEventListener("input", update); ins[k].addEventListener("change", update); });
         update();

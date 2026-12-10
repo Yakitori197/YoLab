@@ -197,7 +197,7 @@ const repoRow2 = repos.slice(6, 12);
           <label>想做的方案
             <select data-calc-pkg>
               {packages.map((p, i) => (
-                <option value={i} data-min={p.min} data-max={p.max} selected={i === 0}>{p.title}（{p.price}）</option>
+                <option value={i} data-min={p.min} data-max={p.max} data-time={p.time} data-scope={p.scope} selected={i === 0}>{p.title}（{p.price}）</option>
               ))}
             </select>
           </label>
@@ -207,21 +207,11 @@ const repoRow2 = repos.slice(6, 12);
           <div class="calc-row"><span>每月人力成本</span><b data-calc-out-cost>—</b></div>
           <div class="calc-row calc-row-hi"><span>自動化後每月約省下</span><b data-calc-out-save>—</b></div>
           <div class="calc-row calc-row-hi"><span>大約幾個月回本</span><b data-calc-out-payback>—</b></div>
+          <div class="calc-row"><span>這個方案大約交付</span><b data-calc-out-time>—</b></div>
+          <p class="calc-scope" data-calc-out-scope></p>
           <p class="calc-note">這是你自己輸入數字算出的估算，不是報價，也不是保證。預設值只是範例，請換成你們的實際情況；可省下的比例要看流程，訪談後我會寫在報價單裡。</p>
         </div>
       </div>
-      <ul class="price-list">
-        {packages.map((p) => (
-          <li class="price-row">
-            <div class="price-main">
-              <h3>{p.title}</h3>
-              <p>{p.scope}</p>
-            </div>
-            <div class="price-num">{p.price}</div>
-            <div class="price-time">交付 {p.time}</div>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 
