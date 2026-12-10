@@ -730,8 +730,14 @@ code { font-family: var(--mono); }
 /* ---------- 2026-12 改版：先講結果 ---------- */
 .stats-kicker { margin-bottom: 16px; font-size: 15px; font-weight: 700; color: var(--text); }
 .stat-outcome .ba-before { font-size: 22px; }
-.svc-gain { display: flex; gap: 8px; align-items: baseline; margin: 10px 0 0 20px; font-size: 14.5px; line-height: 1.7; color: var(--green); font-weight: 600; }
+.svc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0; list-style: none; }
+.svc-card { display: flex; flex-direction: column; gap: 10px; padding: 22px 22px 20px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--card); }
+.svc-name { font-size: 13px; font-weight: 600; color: var(--brand); }
+.svc-pain { font-size: 18px; font-weight: 700; line-height: 1.5; color: var(--text); text-wrap: balance; }
+.svc-gain { display: flex; gap: 8px; align-items: baseline; margin-top: auto; font-size: 14.5px; line-height: 1.6; color: var(--green); font-weight: 600; }
 .svc-gain b { flex: none; font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--green-soft); color: var(--green); }
+@media (max-width: 900px) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .svc-grid { grid-template-columns: 1fr; gap: 12px; } .svc-card { padding: 18px; } .svc-pain { font-size: 17px; } }
 .case-wins { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .case-wins span { font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--green-soft); color: var(--green); }
 .oss-stats { margin-top: 12px; font-size: 14px; color: #a0aec0; }

@@ -165,18 +165,13 @@ const repoRow2 = repos.slice(6, 12);
       <div class="sec-head">
         <div class="sec-tag">SERVICES</div>
         <h2 class="sec-title">做完之後，你會省下什麼</h2>
-        <p class="sec-desc">左邊是客戶最常跟我說的話，右邊是我做的東西，以及做完之後省下來的。</p>
       </div>
-      <ul class="svc-list">
+      <ul class="svc-grid">
         {services.map((s) => (
-          <li class="svc-row">
-            <p class="svc-quote">「{s.quote}」</p>
-            <i class="svc-arrow" aria-hidden="true" />
-            <div class="svc-body">
-              <h3>{s.title}</h3>
-              <p>{s.pain}</p>
-              <div class="svc-gain"><b>省下</b>{s.gain}</div>
-            </div>
+          <li class="svc-card">
+            <h3 class="svc-name">{s.title}</h3>
+            <p class="svc-pain">「{s.quote}」</p>
+            <p class="svc-gain"><b>省下</b>{s.gain}</p>
           </li>
         ))}
       </ul>
