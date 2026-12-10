@@ -487,4 +487,17 @@
         });
     })();
 
+
+    /* ---------- 案例頁返回：從本站點進來就回到原本的位置 ---------- */
+    var caseBack = $("[data-case-back]");
+    if (caseBack) {
+        caseBack.addEventListener("click", function (e) {
+            try {
+                if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+                    e.preventDefault();
+                    history.back();
+                }
+            } catch (err) { /* 無法判斷來源時照連結前往 */ }
+        });
+    }
 })();

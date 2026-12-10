@@ -53,16 +53,15 @@ const repoRow2 = repos.slice(6, 12);
   <!-- ===== 成果數字 ===== -->
   <section class="stats" aria-label="客戶省下的時間與人力">
     <div class="container">
-      <p class="stats-kicker">客戶導入後，實際省下的時間與人力</p>
-      <div class="stats-grid">
+      <h2 class="oc-title">客戶導入後，<span>實際省下</span>的時間與人力</h2>
+      <div class="oc-grid">
         {outcomes.map((o) => (
-          <a class="stat stat-link stat-outcome" href={caseUrl(o.slug)}>
-            <div class="stat-ba">
-              <span class="ba-before">{o.before}</span>
-              <span class="ba-arrow">→</span>
-              <span class="ba-after">{o.after}</span>
-            </div>
-            <div class="stat-label">{o.label}<br /><span class="stat-muted">{o.source}</span></div>
+          <a class="oc" href={caseUrl(o.slug)}>
+            <span class="oc-label">{o.label}</span>
+            <span class="oc-before"><s>{o.before}</s> →</span>
+            <span class="oc-after">{o.after}</span>
+            <span class="oc-src">{o.source}</span>
+            <span class="oc-more">看案例 <span aria-hidden="true">→</span></span>
           </a>
         ))}
       </div>

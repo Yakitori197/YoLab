@@ -520,7 +520,7 @@ code { font-family: var(--mono); }
 .facts .facts-wide { grid-column: 1 / -1; }
 .facts dt { font-size: 13px; color: var(--text-3); }
 .facts dd { margin-top: 2px; font-size: 17px; font-weight: 700; text-wrap: balance; }
-.facts .facts-year { font-size: 28px; font-weight: 900; line-height: 1.2; color: var(--brand); }
+.facts .facts-year { font-size: 28px; font-weight: 900; line-height: 1.2; color: var(--brand); white-space: nowrap; }
 
 /* ---------- 常見問題 ---------- */
 .faq { padding: var(--sec-pad) 0; background: var(--bg-soft); border-top: 1px solid var(--border); }
@@ -777,3 +777,56 @@ code { font-family: var(--mono); }
 .nav-links > a { white-space: nowrap; }
 @media (min-width: 769px) and (max-width: 1180px) { .nav-badge { display: none; } }
 @media (max-width: 420px) { .nav-badge { display: none; } }
+
+/* ---------- 成果數字（張力版） ---------- */
+.oc-title { margin-bottom: 20px; font-size: clamp(22px, 3vw, 30px); font-weight: 900; line-height: 1.35; text-wrap: balance; }
+.oc-title span { color: var(--green); white-space: nowrap; }
+.oc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.oc {
+    position: relative; display: flex; flex-direction: column; gap: 4px; padding: 20px 20px 18px; overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--green) 30%, var(--border)); border-radius: var(--r-lg);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--green) 14%, var(--card)), var(--card) 65%);
+    transition: transform var(--t-fast), border-color var(--t-fast);
+}
+.oc::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--green); }
+.oc:hover { transform: translateY(-2px); border-color: var(--green); }
+.oc-label { font-size: 14px; font-weight: 700; color: var(--text); }
+.oc-before { margin-top: 6px; font-size: 15px; color: var(--text-3); }
+.oc-before s { text-decoration-thickness: 2px; text-decoration-color: var(--red); }
+.oc-after { font-size: clamp(34px, 4vw, 46px); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; color: var(--green); white-space: nowrap; }
+.oc-src { margin-top: 6px; font-size: 12px; color: var(--text-3); }
+@media (max-width: 1024px) { .oc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+    .oc-grid { gap: 10px; }
+    .oc { padding: 14px 14px 12px 16px; }
+    .oc-label { font-size: 13px; }
+    .oc-before { font-size: 13px; margin-top: 4px; }
+    .oc-after { font-size: clamp(28px, 8.4vw, 34px); }
+    .oc-src { font-size: 11px; }
+}
+@media (max-width: 560px) {
+    .facts { grid-template-columns: auto minmax(0, 1fr); }
+    .facts > div { padding: 14px 16px; }
+    .facts .facts-year { font-size: 26px; }
+}
+
+/* ---------- 關於區事實：置中 ---------- */
+.facts > div { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+
+/* ---------- 成果卡「看案例」提示 ---------- */
+.oc-more { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--green); }
+.oc:hover .oc-more span { display: inline-block; transform: translateX(3px); transition: transform var(--t-fast); }
+
+/* ---------- 案例頁返回按鈕 ---------- */
+.case-back {
+    display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; padding: 8px 16px;
+    border: 1px solid var(--border); border-radius: 999px; background: var(--card);
+    font-size: 14px; font-weight: 700; color: var(--text);
+    transition: border-color var(--t-fast), color var(--t-fast);
+}
+.case-back:hover { border-color: var(--brand); color: var(--brand); }
+@media (max-width: 560px) { .oc-more { margin-top: 6px; font-size: 12px; } }
+@media (max-width: 560px) {
+    .facts { grid-template-columns: minmax(0, 1fr); }
+    .facts dd { white-space: nowrap; }
+}
