@@ -75,6 +75,7 @@ export const ciRepos = [
   'build-your-own-data-stack',
   'GitHub_UploadSystem',
   'yolab-workorder',
+  'yolab-aoi-demo',
 ];
 
 export const stats = {
