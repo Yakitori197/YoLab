@@ -366,6 +366,39 @@ code { font-family: var(--mono); }
 .repo-foot .lang { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(0, 168, 107, 0.16); color: #4fd39a; white-space: nowrap; }
 .repo-foot .go { font-size: 13px; color: #cbd5e0; white-space: nowrap; }
 
+/* ---------- 作品 Demo 大卡片（開源實驗室內） ---------- */
+.demo-card {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center;
+    margin-bottom: 44px; padding: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--r-xl);
+    background: rgba(255, 255, 255, 0.05);
+}
+.demo-tags { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.demo-badge { font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--green); color: #05140d; }
+.demo-tags code { font-size: 13px; color: #a0aec0; }
+.demo-card h3 { font-size: 26px; font-weight: 700; color: #fff; margin-bottom: 14px; }
+.demo-summary { font-size: 15px; line-height: 1.85; color: #cbd5e0; }
+.demo-points { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.demo-points li { position: relative; padding-left: 22px; font-size: 14.5px; line-height: 1.7; color: #e2e8f0; }
+.demo-points li::before { content: '✓'; position: absolute; left: 0; color: #4fd39a; font-weight: 700; }
+.demo-custom { margin-top: 20px; }
+.demo-custom-label { display: block; margin-bottom: 8px; font-size: 12px; color: #a0aec0; }
+.demo-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.demo-chips span { font-size: 12.5px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); color: #e2e8f0; }
+.demo-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 26px; }
+.demo-stack { font-size: 12.5px; color: #a0aec0; }
+.demo-note { margin-top: 12px; font-size: 12.5px; color: #8a96a8; }
+.demo-shots { position: relative; padding-bottom: 28px; padding-right: 64px; }
+.demo-shot { margin: 0; }
+.demo-shot img {
+    display: block; width: 100%; height: auto; border-radius: var(--r-md);
+    border: 1px solid rgba(255, 255, 255, 0.18); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); background: #fff;
+}
+.demo-shot figcaption { margin-top: 8px; font-size: 12px; color: #a0aec0; }
+.demo-shot.is-mobile { position: absolute; right: 0; bottom: 0; width: 30%; }
+.demo-shot.is-mobile img { max-height: 380px; object-fit: cover; object-position: top; border-radius: 14px; border: 3px solid #1a202c; }
+.demo-shot.is-mobile figcaption { text-align: center; }
+
 /* ---------- 專案案例 ---------- */
 .cases { padding: var(--sec-pad) 0; background: var(--bg); }
 .case-tabs { display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
@@ -675,4 +708,12 @@ code { font-family: var(--mono); }
     .case-nav { grid-template-columns: 1fr; }
     .case-nav-next { text-align: left; }
     .case-more { margin-left: 0; width: 100%; }
+}
+
+@media (max-width: 900px) {
+    .demo-card { grid-template-columns: 1fr; gap: 28px; padding: 24px; }
+    .demo-card h3 { font-size: 22px; }
+    .demo-shots { padding-right: 0; padding-bottom: 0; display: grid; grid-template-columns: 1fr 34%; gap: 12px; align-items: start; }
+    .demo-shot.is-mobile { position: static; width: auto; }
+    .demo-shot.is-mobile img { max-height: 300px; }
 }

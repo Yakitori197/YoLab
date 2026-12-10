@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   LINE_URL, GITHUB_URL, stack, stats, services, repos, repoUrl,
-  caseCategories, cases, steps, aboutPoints, skills, faqs, withBase, studio,
+  demos, caseCategories, cases, steps, aboutPoints, skills, faqs, withBase, studio,
   STATS_AS_OF, packages, PRICING_NOTE,
 } from '../data/site';
 
@@ -131,6 +131,41 @@ const repoRow2 = repos.slice(6, 12);
       </div>
       <a class="btn btn-outline-light" href={GITHUB_URL} target="_blank" rel="noopener">前往 GitHub ↗</a>
     </div>
+
+    {demos.map((d) => (
+      <div class="container">
+        <article class="demo-card" aria-labelledby={`demo-${d.name}`}>
+          <div class="demo-body">
+            <div class="demo-tags">
+              <span class="demo-badge">作品 Demo</span>
+              <code>{d.name}</code>
+            </div>
+            <h3 id={`demo-${d.name}`}>{d.title}</h3>
+            <p class="demo-summary">{d.summary}</p>
+            <ul class="demo-points">
+              {d.points.map((p) => <li>{p}</li>)}
+            </ul>
+            <div class="demo-custom">
+              <span class="demo-custom-label">可依需求客製</span>
+              <div class="demo-chips">{d.custom.map((c) => <span>{c}</span>)}</div>
+            </div>
+            <div class="demo-foot">
+              <a class="btn btn-primary" href={`${GITHUB_URL}/${d.name}`} target="_blank" rel="noopener">看程式碼與截圖 ↗</a>
+              <span class="demo-stack">{d.stack}</span>
+            </div>
+            <p class="demo-note">{d.note}</p>
+          </div>
+          <div class="demo-shots">
+            {d.shots.map((s) => (
+              <figure class={s.mobile ? 'demo-shot is-mobile' : 'demo-shot'}>
+                <img src={withBase(s.src)} alt={s.alt} loading="lazy" decoding="async" />
+                <figcaption>{s.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </article>
+      </div>
+    ))}
 
     <div class="oss-rows">
       <div class="oss-row">
