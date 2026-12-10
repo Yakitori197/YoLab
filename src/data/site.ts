@@ -55,7 +55,7 @@ export const stack = [
 ];
 
 /** 下方 GitHub 數字的統計日期；更新數字時一起改。 */
-export const STATS_AS_OF = '2026-12-08';
+export const STATS_AS_OF = '2026-12-10';
 
 /**
  * main 分支上有「每次 push 都跑測試」的 GitHub Actions、且最近一次結果為成功的 repo。
@@ -74,11 +74,12 @@ export const ciRepos = [
   'yolab-web-watch',
   'build-your-own-data-stack',
   'GitHub_UploadSystem',
+  'yolab-workorder',
 ];
 
 export const stats = {
   /** GitHub API `users/Yakitori197/repos` 的公開 repo 數（不含 fork；含 Profile 與官網 repo） */
-  repos: 19,
+  repos: 20,
   ci: ciRepos.length,
 };
 
@@ -138,6 +139,7 @@ export interface Repo {
 }
 
 export const repos: Repo[] = [
+  { name: 'yolab-workorder', desc: '工廠工單派工、手機品檢與良率報表 Demo', lang: 'Python / React' },
   { name: 'yolab-quote', desc: '股市行情統一套件，一行取得多來源報價', lang: 'Python' },
   { name: 'yolab-excel-auditor', desc: 'Excel/CSV 資料品質健檢，純前端開箱即用', lang: 'JavaScript' },
   { name: 'yolab-data-contract-guard', desc: '資料結構一有異動就在 CI 擋下來', lang: 'CLI / Action' },
@@ -148,6 +150,46 @@ export const repos: Repo[] = [
   { name: 'Stock_LineBot', desc: '股市行情 LINE 推播機器人', lang: 'Python', slug: 'Stock_LineBot_Public' },
   { name: 'Discord_StockBot', desc: '股市行情 Discord 推播機器人', lang: 'Python' },
   { name: 'Quiz-Station', desc: '品管與建築法規題庫練習網站', lang: 'JavaScript' },
+];
+
+export interface DemoShot {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export interface Demo {
+  name: string;
+  title: string;
+  summary: string;
+  points: string[];
+  custom: string[];
+  stack: string;
+  note: string;
+  /** 只放電腦版畫面：手機截圖並排太擠，客戶也不需要 */
+  shot: DemoShot;
+}
+
+/**
+ * 作品 Demo：自己做的完整系統展示版，不是客戶案件，所以不放進「專案案例」。
+ * 文字只寫 repo README 寫得到、可以查證的功能；沒有線上試用版，不要寫「線上試用」。
+ */
+export const demos: Demo[] = [
+  {
+    name: 'yolab-workorder',
+    title: '工單與品檢管理系統',
+    summary:
+      '給中小工廠的工作台：Excel／CSV 匯入、工單派工、手機人工品檢與 AOI 上傳串在同一張工單上。主管從良率與準時率報表就能點回工單，查看每輪檢測與處理歷程。',
+    points: [
+      '手機也能在現場填品檢結果與瑕疵',
+      '匯入前先預覽，重複料號在寫入前標出',
+      '多公司資料隔離、依角色分權限',
+    ],
+    custom: ['工單欄位與簽核流程', '良率、不良排行、交期報表', '既有 Excel 表頭與檢查規則', 'AOI 或其他設備串接'],
+    stack: 'FastAPI · PostgreSQL · React',
+    note: '使用虛構資料的展示版，程式碼與啟動步驟都在 GitHub。',
+    shot: { src: 'demos/workorder-orders.png', alt: '工單列表，顯示站別、交期、良率與狀態', caption: '工單列表' },
+  },
 ];
 
 export const repoUrl = (r: Repo) => `${GITHUB_URL}/${r.slug ?? r.name}`;
