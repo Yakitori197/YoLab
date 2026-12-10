@@ -84,11 +84,12 @@ export const ciRepos = [
   'GitHub_UploadSystem',
   'yolab-workorder',
   'yolab-aoi-demo',
+  'yolab-doc-qa',
 ];
 
 export const stats = {
   /** GitHub API `users/Yakitori197/repos` 的公開 repo 數（不含 fork；含 Profile 與官網 repo） */
-  repos: 21,
+  repos: 22,
   ci: ciRepos.length,
 };
 
@@ -156,6 +157,7 @@ export interface Repo {
 }
 
 export const repos: Repo[] = [
+  { name: 'yolab-doc-qa', desc: '企業文件問答：中文問規章與規格，答案附原文來源、依角色限制可讀文件', lang: 'Python' },
   { name: 'yolab-aoi-demo', desc: '免硬體 AOI 瑕疵檢測：OK／NG 判定、瑕疵框與差異熱點 Demo', lang: 'Python' },
   { name: 'yolab-workorder', desc: '工廠工單派工、手機品檢與良率報表 Demo', lang: 'Python / React' },
   { name: 'yolab-quote', desc: '股市行情統一套件，一行取得多來源報價', lang: 'Python' },
@@ -222,6 +224,21 @@ export const demos: Demo[] = [
     stack: 'Python · OpenCV · FastAPI',
     note: '使用合成影像的展示版，結果不代表產線良率；導入時以客戶實拍影像調整。',
     shot: { src: 'demos/aoi-ring-ng.png', alt: '單張檢測畫面，墊圈刮痕判定 NG，左邊框出瑕疵、右邊顯示差異熱點', caption: '單張檢測' },
+  },
+  {
+    name: 'yolab-doc-qa',
+    title: '企業文件問答（AI）',
+    summary:
+      '員工用中文問公司規章、SOP、產品規格，答案附上原文來源；文件裡查不到就說查不到，不該看的資料（例如薪資辦法）依角色擋下。',
+    points: [
+      '虛構文件、固定題集 50 題：應回答的 38 題都在前三名找到正確段落並正確引用，回答或拒答判定 50/50，權限外洩 0 題',
+      '角色權限：員工問不到主管限定的薪資文件，主管查得到',
+      '可上傳自己的 Markdown／PDF 立即提問；不需金鑰的離線模式就能運作',
+    ],
+    custom: ['匯入既有文件與共用資料夾', '向量或混合檢索', '權限對接既有帳號', 'LINE 或 Teams 機器人', '地端模型'],
+    stack: 'Python · FastAPI · BM25 檢索 · Claude API（選用）',
+    note: '使用虛構文件的展示版。Claude 模式需自備 API 憑證，會把檢索到的段落送到 Anthropic API，導入時須確認資料政策或改用地端模型。',
+    shot: { src: 'demos/docqa-ring-source.png', alt: '問答畫面：詢問 RING-042 外徑公差，右側顯示規格書原文並標示相關句', caption: '查規格附來源' },
   },
 ];
 
