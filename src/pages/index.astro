@@ -311,13 +311,13 @@ const repoRow2 = repos.slice(6, 12);
         </div>
         {demos.length > 1 && (
           <div class="demo-nav">
-            <button class="demo-arrow" type="button" data-demo-prev aria-label="上一個作品">‹</button>
+            <button class="demo-arrow" type="button" data-demo-prev aria-label="上一個作品"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
             <div class="demo-dots">
               {demos.map((d, i) => (
                 <button type="button" class="demo-dot" data-demo-dot={i} aria-label={`顯示${d.title}`} />
               ))}
             </div>
-            <button class="demo-arrow" type="button" data-demo-next aria-label="下一個作品">›</button>
+            <button class="demo-arrow" type="button" data-demo-next aria-label="下一個作品"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
           </div>
         )}
       </div>
