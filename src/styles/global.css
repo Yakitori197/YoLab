@@ -747,11 +747,10 @@ code { font-family: var(--mono); }
     padding: clamp(20px, 3vw, 32px);
     border: 1px solid var(--border); border-radius: var(--r-xl); background: var(--card);
 }
-.calc-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
-.calc-inputs label { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--text-2); }
-.calc-inputs label:last-child { grid-column: 1 / -1; }
+.calc-inputs { display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.calc-inputs label { display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 700; color: var(--text); }
 .calc-inputs input, .calc-inputs select {
-    width: 100%; padding: 10px 12px; font: inherit; font-size: 16px; font-weight: 500; color: var(--text);
+    width: 100%; padding: 12px 14px; font: inherit; font-size: 22px; font-weight: 700; color: var(--text);
     border: 1px solid var(--border); border-radius: var(--r-md); background: var(--bg);
 }
 .calc-inputs input:focus, .calc-inputs select:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
@@ -764,7 +763,17 @@ code { font-family: var(--mono); }
 @media (max-width: 900px) {
     .calc { grid-template-columns: 1fr; }
 }
-@media (max-width: 480px) {
-    .calc-inputs { gap: 12px; }
-    .calc-inputs label { font-size: 12.5px; }
+@media (max-width: 900px) {
+    .calc-inputs { flex-direction: row; }
+    .calc-inputs label { flex: 1; font-size: 14px; }
 }
+.brand-wrap { display: inline-flex; align-items: center; gap: 14px; flex: none; }
+.nav-badge {
+    display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px;
+    border: 1px solid var(--brand-line); border-radius: 999px; background: var(--brand-soft);
+    font-size: 12px; font-weight: 600; color: var(--brand); white-space: nowrap;
+}
+.nav-badge .pulse { width: 5px; height: 5px; border-radius: 999px; background: var(--green); }
+.nav-links > a { white-space: nowrap; }
+@media (min-width: 769px) and (max-width: 1180px) { .nav-badge { display: none; } }
+@media (max-width: 420px) { .nav-badge { display: none; } }

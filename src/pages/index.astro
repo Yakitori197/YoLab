@@ -23,9 +23,6 @@ const repoRow2 = repos.slice(6, 12);
   <section class="hero" id="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="hero-badge">
-          <span class="pulse" />台灣軟體開發工作室 · 不轉包
-        </div>
         <h1 class="hero-title">
           <span>每天 3 小時的</span> <span>Excel 抄寫，</span><br /><span>可以變成</span> <span>10 分鐘。</span>
         </h1>
@@ -187,29 +184,16 @@ const repoRow2 = repos.slice(6, 12);
         <p class="sec-desc">{PRICING_NOTE}</p>
       </div>
 
-      <div class="calc" data-calc>
+      <div class="calc" data-calc data-wage="250" data-days="22" data-ratio="80" data-min={packages[0].min} data-max={packages[0].max}>
         <div class="calc-inputs">
-          <label>幾個人在做這件事<input type="number" inputmode="decimal" min="0" step="1" value="1" data-calc-people /></label>
-          <label>每人每天花幾小時<input type="number" inputmode="decimal" min="0" step="0.5" value="2" data-calc-hours /></label>
-          <label>平均時薪（NT$）<input type="number" inputmode="decimal" min="0" step="10" value="250" data-calc-wage /></label>
-          <label>每月工作天數<input type="number" inputmode="decimal" min="0" max="31" step="1" value="22" data-calc-days /></label>
-          <label>預估可省下的比例（%）<input type="number" inputmode="decimal" min="0" max="100" step="5" value="80" data-calc-ratio /></label>
-          <label>想做的方案
-            <select data-calc-pkg>
-              {packages.map((p, i) => (
-                <option value={i} data-min={p.min} data-max={p.max} data-time={p.time} data-scope={p.scope} selected={i === 0}>{p.title}（{p.price}）</option>
-              ))}
-            </select>
-          </label>
+          <label>幾個人在做這件事？<input type="number" inputmode="decimal" min="0" step="1" value="1" data-calc-people /></label>
+          <label>每人每天花幾小時？<input type="number" inputmode="decimal" min="0" step="0.5" value="2" data-calc-hours /></label>
         </div>
         <div class="calc-out" aria-live="polite">
-          <div class="calc-row"><span>每月花在這件事的時間</span><b data-calc-out-hours>—</b></div>
           <div class="calc-row"><span>每月人力成本</span><b data-calc-out-cost>—</b></div>
           <div class="calc-row calc-row-hi"><span>自動化後每月約省下</span><b data-calc-out-save>—</b></div>
           <div class="calc-row calc-row-hi"><span>大約幾個月回本</span><b data-calc-out-payback>—</b></div>
-          <div class="calc-row"><span>這個方案大約交付</span><b data-calc-out-time>—</b></div>
-          <p class="calc-scope" data-calc-out-scope></p>
-          <p class="calc-note">這是你自己輸入數字算出的估算，不是報價，也不是保證。預設值只是範例，請換成你們的實際情況；可省下的比例要看流程，訪談後我會寫在報價單裡。</p>
+          <p class="calc-note">估算方式：時薪 NT$250、每月 22 天、自動化後省下 8 成，和報表自動化方案（{packages[0].price}）比較。這是估算，不是報價；系統越大費用越高，實際省多少與價格，訪談後寫在報價單裡。</p>
         </div>
       </div>
     </div>

@@ -536,7 +536,7 @@ export const studio = {
 
 export const aboutPoints = [
   { title: '直接對接', desc: '談需求的人就是寫程式的人，不必轉述兩次。' },
-  { title: '不轉包', desc: '不外派、不轉手給第三方，程式由我自己寫。' },
+  { title: '不外包', desc: '不外派、不轉手給第三方，程式由我自己寫。' },
   { title: '公開程式碼', desc: '工具與作品的程式碼公開在 GitHub，寫得好不好你自己判斷。' },
   { title: '會說做不到', desc: '吃不下的時程與範圍會當面講，不先接再拖。' },
 ];
