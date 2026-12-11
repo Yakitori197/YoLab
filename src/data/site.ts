@@ -63,7 +63,7 @@ export const stack = [
 ];
 
 /** 下方 GitHub 數字的統計日期；更新數字時一起改。 */
-export const STATS_AS_OF = '2026-12-10';
+export const STATS_AS_OF = '2026-12-11';
 
 /**
  * main 分支上有「每次 push 都跑測試」的 GitHub Actions、且最近一次結果為成功的 repo。
@@ -86,11 +86,12 @@ export const ciRepos = [
   'yolab-aoi-demo',
   'yolab-doc-qa',
   'yolab-doc-entry',
+  'yolab-reconcile',
 ];
 
 export const stats = {
   /** GitHub API `users/Yakitori197/repos` 的公開 repo 數（不含 fork；含 Profile 與官網 repo） */
-  repos: 23,
+  repos: 24,
   ci: ciRepos.length,
 };
 
@@ -158,6 +159,7 @@ export interface Repo {
 }
 
 export const repos: Repo[] = [
+  { name: 'yolab-reconcile', desc: '帳實核對：手機盤點、採購進貨發票與收款自動配對，只列出對不上的並算出影響金額', lang: 'Python' },
   { name: 'yolab-doc-entry', desc: '單據辨識入帳：訂單、送貨單、發票抓出欄位，有疑慮的標出來，確認後匯出 Excel／ERP CSV', lang: 'Python' },
   { name: 'yolab-doc-qa', desc: '企業文件問答：中文問規章與規格，答案附原文來源、依角色限制可讀文件', lang: 'Python' },
   { name: 'yolab-aoi-demo', desc: '免硬體 AOI 瑕疵檢測：OK／NG 判定、瑕疵框與差異熱點 Demo', lang: 'Python' },
@@ -256,6 +258,21 @@ export const demos: Demo[] = [
     stack: 'Python · FastAPI · RapidOCR · Claude API（選用）',
     note: '使用虛構單據的展示版，數字只代表這批測試集，實拍品質與其他版面未驗證。Claude 模式需自備 API 憑證，會把單據影像送到 Anthropic API。',
     shot: { src: 'demos/docentry-invoice-review.png', alt: '發票核對畫面：右側數量、單價標黃，金額標紅並說明差 120 元，左側原單框出該金額', caption: '核對標紅欄位' },
+  },
+  {
+    name: 'yolab-reconcile',
+    title: '帳實核對',
+    summary:
+      '倉管用手機逐倉位盤點，採購單、進貨單、供應商發票與銀行入帳自動配對。對得上的直接過，只列出對不上的項目，並算出可能多付、可能少收與逾期未收的金額；人確認原因後才能結案。',
+    points: [
+      '虛構資料、固定測試集 40 期：庫存、應付、應收、交叉檢查四部分，有差異卻顯示相符都是 0 項',
+      '庫存差異 360 項，第一順位原因 360/360 正確；可能多付、可能少收、逾期未收逐筆誤差 0 元',
+      '還有黃、紅項目沒處理就不能結案；不自動沖帳，催收訊息只產生草稿',
+    ],
+    custom: ['其他行業的盤點對象', 'QR 碼／條碼掃描', 'ERP／會計匯出格式', '銀行對帳檔', 'LINE／Email 催收'],
+    stack: 'Python · FastAPI · 規則比對 · openpyxl',
+    note: '使用虛構資料的展示版，數字只代表這批測試集，真實導入成效與節省工時未驗證。原因由規則依紀錄推測，最終由人確認；不串接銀行或會計系統。',
+    shot: { src: 'demos/reconcile-overview.png', alt: '核對總覽：上方顯示庫存差異 9 項、可能多付 NT$17,262、可能少收 NT$5,200、逾期未收 NT$6,600；應付清單選取一張發票，採購、進貨、發票三張單據並排，單價差異標紅', caption: '核對總覽與三單對照' },
   },
 ];
 
