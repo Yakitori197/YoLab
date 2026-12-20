@@ -86,17 +86,12 @@ npm run preview
 
 ## 部署
 
-**兩個站的 base path 不同，產出不能互換：**
-
 | 目標 | 指令 | 網址 |
 |---|---|---|
 | GitHub Pages（正式站） | `npm run build:pages` | `https://yakitori197.github.io/YoLab/` |
-| VPS（預覽站） | `npm run build:vps` | 根路徑 |
 
 GitHub Pages 由 `.github/workflows/deploy.yml` 在推上 `main` 後自動建置與部署，
 **Pages 的來源必須設成「GitHub Actions」**（Settings → Pages → Source）。
-
-VPS 用 repo 外的部署腳本（含主機位址，不放進這個 repo）。
 
 ### 路徑寫法的鐵則
 
