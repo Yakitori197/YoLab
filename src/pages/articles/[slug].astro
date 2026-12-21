@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { cases, withBase, LINE_URL } from '../../data/site';
+import { cases, demos, GITHUB_URL, withBase, LINE_URL } from '../../data/site';
 import { articles, articleUrlPath, type Article } from '../../data/articles';
 
 export function getStaticPaths() {
@@ -13,6 +13,7 @@ interface Props {
 
 const { a } = Astro.props;
 const related = a.relatedCase ? cases.find((c) => c.slug === a.relatedCase) : undefined;
+const demo = demos.find((d) => d.name === a.relatedDemo);
 const others = articles.filter((x) => x.slug !== a.slug).slice(0, 3);
 const path = articleUrlPath(a.slug);
 const fmt = (d: string) => d.replaceAll('-', '/');
@@ -81,6 +82,15 @@ const pageSchema = {
         </a>
       )}
 
+      {demo && (
+        <a class="article-related" href={`${GITHUB_URL}/${demo.name}`}>
+          <span class="article-related-label">相關作品 · 展示版</span>
+          <span class="article-related-title">{demo.title}</span>
+          <span class="article-related-sum">{demo.summary}</span>
+          <span class="article-related-go">看展示版程式碼與截圖 →</span>
+        </a>
+      )}
+
       {others.length > 0 && (
         <nav class="article-more" aria-label="其他文章">
           <h2>其他文章</h2>
@@ -95,7 +105,7 @@ const pageSchema = {
 
     <section class="cta">
       <div class="container cta-inner">
-        <h2>你的報價或單據流程也卡在這裡嗎？</h2>
+        <h2>{a.ctaTitle ?? '你手上也有類似的狀況嗎？'}</h2>
         <p>先聊聊你現在怎麼做，我再告訴你值不值得寫成系統。第一次諮詢不收費。</p>
         <div class="cta-actions">
           <a class="btn btn-line btn-lg" href={LINE_URL} target="_blank" rel="noopener">
