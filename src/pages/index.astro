@@ -328,11 +328,11 @@ const repoRow2 = repos.slice(6, 12);
               </div>
               <div class="demo-foot">
                 <button class="btn btn-primary demo-play" type="button" data-demo-gallery={JSON.stringify(d.gallery.map((g) => ({ src: withBase(g.src), alt: g.alt, caption: g.caption })))} data-demo-title={d.title}>
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="M21 16l-5-5-9 9" /></svg>看截圖
+                  樣品展示
                 </button>
                 {d.video && (
                   <button class="btn btn-outline-light demo-play" type="button" data-demo-play={withBase(d.video.src)} data-demo-poster={withBase(d.video.poster)} data-demo-title={d.title}>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z" /></svg>{d.video.label}
+                    {d.video.label}
                   </button>
                 )}
                 <span class="demo-stack">{d.stack}</span>

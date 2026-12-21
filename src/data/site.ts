@@ -217,7 +217,7 @@ export const demos: Demo[] = [
     custom: ['工單欄位與簽核流程', '良率、不良排行、交期報表', '既有 Excel 表頭與檢查規則', 'AOI 或其他設備串接'],
     stack: 'FastAPI · PostgreSQL · React',
     note: '使用虛構資料的展示版，程式碼與啟動步驟都在 GitHub。',
-    video: { src: 'demos/workorder-intro.mp4', poster: 'demos/workorder-intro-poster.jpg', label: '影片示意' },
+    video: { src: 'demos/workorder-intro.mp4', poster: 'demos/workorder-intro-poster.jpg', label: '介紹影片' },
     gallery: [
       { src: 'demos/gallery/workorder-1.jpg', alt: '工單列表：每張工單的料號、站別、交期、良率與狀態', caption: '工單列表' },
       { src: 'demos/gallery/workorder-2.jpg', alt: '良率報表：各料號良率、不良原因排行與準時率', caption: '良率與不良排行報表' },
@@ -278,7 +278,7 @@ export const demos: Demo[] = [
     custom: ['自己的單據版型', 'ERP／會計系統匯入格式', '主檔與檢查規則', 'LINE 拍照上傳', '地端模型'],
     stack: 'Python · FastAPI · RapidOCR · Claude API（選用）',
     note: '使用虛構單據的展示版，數字只代表這批測試集，實拍品質與其他版面未驗證。Claude 模式需自備 API 憑證，會把單據影像送到 Anthropic API。',
-    video: { src: 'demos/docentry-intro.mp4', poster: 'demos/docentry-intro-poster.jpg', label: '影片示意' },
+    video: { src: 'demos/docentry-intro.mp4', poster: 'demos/docentry-intro-poster.jpg', label: '介紹影片' },
     gallery: [
       { src: 'demos/gallery/doc-entry-1.jpg', alt: '發票核對畫面：數量、單價標黃，金額標紅並說明差額', caption: '發票核對：有疑慮的欄位標出來' },
       { src: 'demos/gallery/doc-entry-2.jpg', alt: '單據列表：範例單據與本次處理紀錄，可匯出 Excel 與 ERP CSV', caption: '單據列表' },
@@ -299,7 +299,7 @@ export const demos: Demo[] = [
     custom: ['其他行業的盤點對象', 'QR 碼／條碼掃描', 'ERP／會計匯出格式', '銀行對帳檔', 'LINE／Email 催收'],
     stack: 'Python · FastAPI · 規則比對 · openpyxl',
     note: '使用虛構資料的展示版，數字只代表這批測試集，真實導入成效與節省工時未驗證。原因由規則依紀錄推測，最終由人確認；不串接銀行或會計系統。',
-    video: { src: 'demos/reconcile-intro.mp4', poster: 'demos/reconcile-intro-poster.jpg', label: '影片示意' },
+    video: { src: 'demos/reconcile-intro.mp4', poster: 'demos/reconcile-intro-poster.jpg', label: '介紹影片' },
     gallery: [
       { src: 'demos/gallery/reconcile-1.jpg', alt: '核對總覽：庫存差異、可能多付、可能少收、逾期未收，下方採購、進貨、發票三單並排', caption: '核對總覽與三單對照' },
       { src: 'demos/gallery/reconcile-2.jpg', alt: '應收帳齡：客戶逾期金額分段，與銀行入帳核銷', caption: '應收帳齡與催收' },
