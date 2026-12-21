@@ -208,6 +208,46 @@
         dlg.addEventListener("close", function () { v.pause(); v.removeAttribute("src"); v.load(); });
     })();
 
+    /* ---------- Demo 截圖相簿 ---------- */
+    (function demoGallery() {
+        var dlg = document.querySelector("[data-gallery-dialog]");
+        if (!dlg || typeof dlg.showModal !== "function") return;
+        var img = dlg.querySelector("[data-gallery-img]");
+        var cap = dlg.querySelector("[data-gallery-caption]");
+        var cnt = dlg.querySelector("[data-gallery-count]");
+        var title = dlg.querySelector("[data-gallery-title]");
+        var list = [], i = 0;
+        function show(k) {
+            i = (k + list.length) % list.length;
+            img.src = list[i].src; img.alt = list[i].alt;
+            cap.textContent = list[i].caption;
+            cnt.textContent = (i + 1) + " / " + list.length;
+        }
+        $$("[data-demo-gallery]").forEach(function (b) {
+            b.addEventListener("click", function () {
+                list = JSON.parse(b.getAttribute("data-demo-gallery"));
+                title.textContent = b.getAttribute("data-demo-title");
+                show(0);
+                dlg.showModal();
+            });
+        });
+        dlg.querySelector("[data-gallery-prev]").addEventListener("click", function () { show(i - 1); });
+        dlg.querySelector("[data-gallery-next]").addEventListener("click", function () { show(i + 1); });
+        dlg.querySelector("[data-gallery-close]").addEventListener("click", function () { dlg.close(); });
+        dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+        dlg.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowLeft") show(i - 1);
+            if (e.key === "ArrowRight") show(i + 1);
+        });
+        var sx = null;
+        img.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+        img.addEventListener("touchend", function (e) {
+            if (sx === null) return;
+            var dx = e.changedTouches[0].clientX - sx; sx = null;
+            if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+        });
+    })();
+
     /* ---------- Hero:Excel 格子 → 匯流 → 立體 Y(canvas 粒子動畫) ----------
        依使用者要求一直播放、不放暫停鍵;只有捲出畫面時停止計算(看不到,省電)。 */
     (function heroFx() {

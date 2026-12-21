@@ -327,10 +327,12 @@ const repoRow2 = repos.slice(6, 12);
                 <div class="demo-chips">{d.custom.map((c) => <span>{c}</span>)}</div>
               </div>
               <div class="demo-foot">
-                <a class="btn btn-primary" href={`${GITHUB_URL}/${d.name}`} target="_blank" rel="noopener">看程式碼與截圖 ↗</a>
+                <button class="btn btn-primary demo-play" type="button" data-demo-gallery={JSON.stringify(d.gallery.map((g) => ({ src: withBase(g.src), alt: g.alt, caption: g.caption })))} data-demo-title={d.title}>
+                  樣品展示
+                </button>
                 {d.video && (
                   <button class="btn btn-outline-light demo-play" type="button" data-demo-play={withBase(d.video.src)} data-demo-poster={withBase(d.video.poster)} data-demo-title={d.title}>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z" /></svg>{d.video.label}
+                    {d.video.label}
                   </button>
                 )}
                 <span class="demo-stack">{d.stack}</span>
@@ -351,6 +353,19 @@ const repoRow2 = repos.slice(6, 12);
           </div>
           <video data-demo-video controls muted playsinline preload="none"></video>
           <p class="demo-video-note">使用模擬資料製作的示意，畫面不是系統實際介面；無聲音。</p>
+        </dialog>
+        <dialog class="demo-video demo-gallery" data-gallery-dialog aria-labelledby="demo-gallery-title">
+          <div class="demo-video-head">
+            <p id="demo-gallery-title"><span class="demo-gallery-tag">Demo 畫面</span><span data-gallery-title></span></p>
+            <button type="button" class="demo-video-close" data-gallery-close aria-label="關閉截圖">✕</button>
+          </div>
+          <figure class="demo-gallery-figure">
+            <img data-gallery-img alt="" />
+            <button type="button" class="demo-gallery-nav prev" data-gallery-prev aria-label="上一張"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
+            <button type="button" class="demo-gallery-nav next" data-gallery-next aria-label="下一張"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
+          </figure>
+          <p class="demo-video-note"><span data-gallery-caption></span><span class="demo-gallery-count" data-gallery-count></span></p>
+          <p class="demo-video-note">Demo 系統的實際畫面，資料皆為虛構。</p>
         </dialog>
         {demos.length > 1 && (
           <div class="demo-nav">
