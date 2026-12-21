@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { cases, demos, GITHUB_URL, withBase, LINE_URL } from '../../data/site';
+import { cases, demos, withBase, LINE_URL } from '../../data/site';
 import { articles, articleUrlPath, type Article } from '../../data/articles';
 
 export function getStaticPaths() {
@@ -83,11 +83,11 @@ const pageSchema = {
       )}
 
       {demo && (
-        <a class="article-related" href={`${GITHUB_URL}/${demo.name}`}>
+        <a class="article-related" href={withBase('#opensource')}>
           <span class="article-related-label">相關作品 · 展示版</span>
           <span class="article-related-title">{demo.title}</span>
           <span class="article-related-sum">{demo.summary}</span>
-          <span class="article-related-go">看展示版程式碼與截圖 →</span>
+          <span class="article-related-go">{demo.video ? '看截圖與影片 →' : '看截圖 →'}</span>
         </a>
       )}
 
