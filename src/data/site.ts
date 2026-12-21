@@ -215,7 +215,7 @@ export const demos: Demo[] = [
     custom: ['工單欄位與簽核流程', '良率、不良排行、交期報表', '既有 Excel 表頭與檢查規則', 'AOI 或其他設備串接'],
     stack: 'FastAPI · PostgreSQL · React',
     note: '使用虛構資料的展示版，程式碼與啟動步驟都在 GitHub。',
-    video: { src: 'demos/workorder-intro.mp4', poster: 'demos/workorder-intro-poster.jpg', label: '看 12 秒示意' },
+    video: { src: 'demos/workorder-intro.mp4', poster: 'demos/workorder-intro-poster.jpg', label: '影片示意' },
     shot: { src: 'demos/workorder-orders.png', alt: '工單列表，顯示站別、交期、良率與狀態', caption: '工單列表' },
   },
   {
@@ -261,7 +261,7 @@ export const demos: Demo[] = [
     custom: ['自己的單據版型', 'ERP／會計系統匯入格式', '主檔與檢查規則', 'LINE 拍照上傳', '地端模型'],
     stack: 'Python · FastAPI · RapidOCR · Claude API（選用）',
     note: '使用虛構單據的展示版，數字只代表這批測試集，實拍品質與其他版面未驗證。Claude 模式需自備 API 憑證，會把單據影像送到 Anthropic API。',
-    video: { src: 'demos/docentry-intro.mp4', poster: 'demos/docentry-intro-poster.jpg', label: '看 12 秒示意' },
+    video: { src: 'demos/docentry-intro.mp4', poster: 'demos/docentry-intro-poster.jpg', label: '影片示意' },
     shot: { src: 'demos/docentry-invoice-review.png', alt: '發票核對畫面：右側數量、單價標黃，金額標紅並說明差 120 元，左側原單框出該金額', caption: '核對標紅欄位' },
   },
   {
@@ -277,7 +277,7 @@ export const demos: Demo[] = [
     custom: ['其他行業的盤點對象', 'QR 碼／條碼掃描', 'ERP／會計匯出格式', '銀行對帳檔', 'LINE／Email 催收'],
     stack: 'Python · FastAPI · 規則比對 · openpyxl',
     note: '使用虛構資料的展示版，數字只代表這批測試集，真實導入成效與節省工時未驗證。原因由規則依紀錄推測，最終由人確認；不串接銀行或會計系統。',
-    video: { src: 'demos/reconcile-intro.mp4', poster: 'demos/reconcile-intro-poster.jpg', label: '看 12 秒示意' },
+    video: { src: 'demos/reconcile-intro.mp4', poster: 'demos/reconcile-intro-poster.jpg', label: '影片示意' },
     shot: { src: 'demos/reconcile-overview.png', alt: '核對總覽：上方顯示庫存差異 9 項、可能多付 NT$17,262、可能少收 NT$5,200、逾期未收 NT$6,600；應付清單選取一張發票，採購、進貨、發票三張單據並排，單價差異標紅', caption: '核對總覽與三單對照' },
   },
 ];
