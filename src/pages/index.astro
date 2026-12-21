@@ -328,6 +328,11 @@ const repoRow2 = repos.slice(6, 12);
               </div>
               <div class="demo-foot">
                 <a class="btn btn-primary" href={`${GITHUB_URL}/${d.name}`} target="_blank" rel="noopener">看程式碼與截圖 ↗</a>
+                {d.video && (
+                  <button class="btn btn-outline-light demo-play" type="button" data-demo-play={withBase(d.video.src)} data-demo-poster={withBase(d.video.poster)} data-demo-title={d.title}>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z" /></svg>{d.video.label}
+                  </button>
+                )}
                 <span class="demo-stack">{d.stack}</span>
               </div>
               <p class="demo-note">{d.note}</p>
@@ -339,6 +344,14 @@ const repoRow2 = repos.slice(6, 12);
             </article>
           ))}
         </div>
+        <dialog class="demo-video" data-demo-dialog aria-labelledby="demo-video-title">
+          <div class="demo-video-head">
+            <p id="demo-video-title"><span class="demo-video-tag">示意動畫</span><span data-demo-dialog-title></span></p>
+            <button type="button" class="demo-video-close" data-demo-close aria-label="關閉影片">✕</button>
+          </div>
+          <video data-demo-video controls muted playsinline preload="none"></video>
+          <p class="demo-video-note">使用模擬資料製作的示意，畫面不是系統實際介面；無聲音。</p>
+        </dialog>
         {demos.length > 1 && (
           <div class="demo-nav">
             <button class="demo-arrow" type="button" data-demo-prev aria-label="上一個作品"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>

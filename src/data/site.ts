@@ -193,6 +193,8 @@ export interface Demo {
   note: string;
   /** 只放電腦版畫面：手機截圖並排太擠，客戶也不需要 */
   shot: DemoShot;
+  /** 選用：點按鈕才播放的示意短片。必須標明是示意，不是系統實際畫面 */
+  video?: { src: string; poster: string; label: string };
 }
 
 /**
@@ -273,6 +275,7 @@ export const demos: Demo[] = [
     custom: ['其他行業的盤點對象', 'QR 碼／條碼掃描', 'ERP／會計匯出格式', '銀行對帳檔', 'LINE／Email 催收'],
     stack: 'Python · FastAPI · 規則比對 · openpyxl',
     note: '使用虛構資料的展示版，數字只代表這批測試集，真實導入成效與節省工時未驗證。原因由規則依紀錄推測，最終由人確認；不串接銀行或會計系統。',
+    video: { src: 'demos/reconcile-intro.mp4', poster: 'demos/reconcile-intro-poster.jpg', label: '看 12 秒示意' },
     shot: { src: 'demos/reconcile-overview.png', alt: '核對總覽：上方顯示庫存差異 9 項、可能多付 NT$17,262、可能少收 NT$5,200、逾期未收 NT$6,600；應付清單選取一張發票，採購、進貨、發票三張單據並排，單價差異標紅', caption: '核對總覽與三單對照' },
   },
 ];

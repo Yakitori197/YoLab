@@ -159,6 +159,7 @@
             }
             function holdOff() { resumeAt = Date.now() + 10000; }
             function tick() {
+                if (root.querySelector("dialog[open]")) return;
                 if (hover || !visible || document.hidden || Date.now() < resumeAt) return;
                 go(idx + 1);
             }
@@ -184,6 +185,27 @@
             mark(0);
             if (!reduceMotion) setInterval(tick, 6000);
         });
+    })();
+
+    /* ---------- Demo 示意短片:點按鈕才載入與播放,關閉即停止 ---------- */
+    (function demoVideo() {
+        var dlg = document.querySelector("[data-demo-dialog]");
+        if (!dlg || typeof dlg.showModal !== "function") return;
+        var v = dlg.querySelector("[data-demo-video]");
+        var title = dlg.querySelector("[data-demo-dialog-title]");
+        $$("[data-demo-play]").forEach(function (b) {
+            b.addEventListener("click", function () {
+                v.poster = b.getAttribute("data-demo-poster");
+                v.src = b.getAttribute("data-demo-play");
+                title.textContent = b.getAttribute("data-demo-title");
+                dlg.showModal();
+                var p = v.play();
+                if (p && p.catch) p.catch(function () {});
+            });
+        });
+        dlg.querySelector("[data-demo-close]").addEventListener("click", function () { dlg.close(); });
+        dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+        dlg.addEventListener("close", function () { v.pause(); v.removeAttribute("src"); v.load(); });
     })();
 
     /* ---------- Hero:Excel 格子 → 匯流 → 立體 Y(canvas 粒子動畫) ----------
