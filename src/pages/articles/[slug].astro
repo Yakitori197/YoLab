@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { cases, withBase, LINE_URL } from '../../data/site';
+import { articles, articleUrlPath, type Article } from '../../data/articles';
+
+export function getStaticPaths() {
+  return articles.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+
+interface Props {
+  a: Article;
+}
+
+const { a } = Astro.props;
+const related = a.relatedCase ? cases.find((c) => c.slug === a.relatedCase) : undefined;
+const others = articles.filter((x) => x.slug !== a.slug).slice(0, 3);
+const path = articleUrlPath(a.slug);
+const fmt = (d: string) => d.replaceAll('-', '/');
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: a.title,
+  description: a.description,
+  datePublished: a.published,
+  dateModified: a.updated ?? a.published,
+  inLanguage: 'zh-TW',
+  mainEntityOfPage: new URL(withBase(path), Astro.site).href,
+  author: { '@type': 'Organization', name: 'YoLab 軟體開發工作室' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'YoLab 軟體開發工作室',
+    logo: { '@type': 'ImageObject', url: new URL(withBase('logo-y.png'), Astro.site).href },
+  },
+};
+---
+
+<BaseLayout
+  title={`${a.title} - YoLab 軟體開發工作室`}
+  description={a.description}
+  path={path}
+  ogType="article"
+  pageSchema={pageSchema}
+>
+  <article class="case-page article-page">
+    <div class="container container-narrow">
+      <nav class="crumbs" aria-label="麵包屑">
+        <a href={withBase()}>首頁</a>
+        <span aria-hidden="true">›</span>
+        <a href={withBase('articles/')}>實用文章</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">{a.topic}</span>
+      </nav>
+
+      <header class="case-hero">
+        <div class="case-tags">
+          <span class="pill pill-blue">{a.topic}</span>
+          <span class="article-date">
+            <time datetime={a.published}>{fmt(a.published)}</time> · 約 {a.readMinutes} 分鐘
+          </span>
+        </div>
+        <h1>{a.title}</h1>
+        <p class="case-summary">{a.lead}</p>
+      </header>
+
+      {a.sections.map((s) => (
+        <section class="case-block article-block">
+          <h2>{s.h2}</h2>
+          {s.blocks.map((b) =>
+            'p' in b ? <p>{b.p}</p> : <ul class="article-list">{b.list.map((li) => <li>{li}</li>)}</ul>,
+          )}
+        </section>
+      ))}
+
+      {related && (
+        <a class="article-related" href={withBase(`cases/${related.slug}/`)}>
+          <span class="article-related-label">相關案例</span>
+          <span class="article-related-title">{related.title}</span>
+          <span class="article-related-sum">{related.summary}</span>
+          <span class="article-related-go">看完整案例 →</span>
+        </a>
+      )}
+
+      {others.length > 0 && (
+        <nav class="article-more" aria-label="其他文章">
+          <h2>其他文章</h2>
+          <ul>
+            {others.map((o) => (
+              <li><a href={withBase(articleUrlPath(o.slug))}>{o.title}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </div>
+
+    <section class="cta">
+      <div class="container cta-inner">
+        <h2>你的報價或單據流程也卡在這裡嗎？</h2>
+        <p>先聊聊你現在怎麼做，我再告訴你值不值得寫成系統。第一次諮詢不收費。</p>
+        <div class="cta-actions">
+          <a class="btn btn-line btn-lg" href={LINE_URL} target="_blank" rel="noopener">
+            <span class="line-badge" aria-hidden="true" />用 LINE 免費諮詢
+          </a>
+          <a class="btn btn-outline-light btn-lg" href={withBase('#pricing')}>看費用試算</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

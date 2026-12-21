@@ -35,6 +35,7 @@ export const nav = [
   { href: '#process', label: '合作流程' },
   { href: '#opensource', label: '公開作品' },
   { href: '#faq', label: '常見問題' },
+  { href: 'articles/', label: '實用文章' },
 ];
 
 /** 首屏下方的成果數字：只放已查證的實際交付案例（數字與 cases[].results 一致） */

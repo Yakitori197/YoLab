@@ -15,6 +15,10 @@ interface Props {
   path?: string;
   /** 是否輸出 FAQPage 結構化資料(只有首頁需要) */
   faqSchema?: boolean;
+  /** 頁面自己的結構化資料(例如文章頁的 Article) */
+  pageSchema?: Record<string, unknown>;
+  /** og:type,文章頁用 'article' */
+  ogType?: 'website' | 'article';
 }
 
 const {
@@ -22,6 +26,8 @@ const {
   description = 'YoLab 軟體開發工作室 - 台灣的軟體開發工作室，替中小企業與製造業把重複的人工作業寫成系統。客製化內部系統、流程自動化、爬蟲與資料整合、報表儀表板。程式碼公開在 GitHub。',
   path = '',
   faqSchema = false,
+  pageSchema,
+  ogType = 'website',
 } = Astro.props;
 
 const asset = withBase;
@@ -79,7 +85,7 @@ const faqPageSchema = {
     <link rel="icon" type="image/png" sizes="64x64" href={asset('favicon-64x64.png')} />
     <link rel="apple-touch-icon" sizes="180x180" href={asset('apple-touch-icon.png')} />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -102,6 +108,7 @@ const faqPageSchema = {
 
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
     {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqPageSchema)} />}
+    {pageSchema && <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />}
 
     <!-- 主題偏好要在樣式套用前決定,避免深色模式使用者看到閃白。
          這段必須 is:inline:被打包成外部檔案就來不及在首次繪製前執行。 -->
@@ -214,6 +221,7 @@ const faqPageSchema = {
           <h4>了解 YoLab</h4>
           <a href={withBase('#opensource')}>公開作品</a>
           <a href={withBase('#projects')}>客戶案例</a>
+          <a href={withBase('articles/')}>實用文章</a>
           <a href={withBase('#process')}>合作流程</a>
           <a href={withBase('#about')}>關於 YoLab</a>
         </div>

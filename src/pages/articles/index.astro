@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../data/site';
+import { articles, articleUrlPath } from '../../data/articles';
+
+const list = [...articles].sort((x, y) => y.published.localeCompare(x.published));
+---
+
+<BaseLayout
+  title="實用文章｜中小企業與工廠的流程自動化 - YoLab 軟體開發工作室"
+  description="寫給中小企業與工廠老闆、主管的實用文章：報價、報表、單據、工單這些重複的人工作業，哪些可以自動化、怎麼評估、要花多少錢。"
+  path="articles/"
+>
+  <section class="case-page articles-index">
+    <div class="container container-narrow">
+      <nav class="crumbs" aria-label="麵包屑">
+        <a href={withBase()}>首頁</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">實用文章</span>
+      </nav>
+      <header class="case-hero">
+        <h1>實用文章</h1>
+        <p class="case-summary">
+          寫給老闆、廠長和主管：報價、報表、單據、工單這些每天重複的工作，哪些可以自動化、怎麼評估、大概要花多少錢。
+        </p>
+      </header>
+
+      <ul class="article-cards">
+        {list.map((a) => (
+          <li>
+            <a class="article-card" href={withBase(articleUrlPath(a.slug))}>
+              <span class="article-card-meta">
+                <span class="pill pill-blue">{a.topic}</span>
+                <span class="article-date">約 {a.readMinutes} 分鐘</span>
+              </span>
+              <span class="article-card-title">{a.title}</span>
+              <span class="article-card-desc">{a.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

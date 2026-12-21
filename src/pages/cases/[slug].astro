@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { cases, withBase, LINE_URL, type CaseStudy } from '../../data/site';
+import { articles, articleUrlPath } from '../../data/articles';
 
 export function getStaticPaths() {
   return cases.map((c, i) => ({
@@ -21,6 +22,7 @@ interface Props {
 
 const { c, prev, next } = Astro.props;
 const caseUrl = (slug: string) => withBase(`cases/${slug}/`);
+const relatedArticles = articles.filter((a) => a.relatedCase === c.slug);
 ---
 
 <BaseLayout
@@ -117,6 +119,17 @@ const caseUrl = (slug: string) => withBase(`cases/${slug}/`);
           {c.results.map((r) => <span>{r}</span>)}
         </div>
       </section>
+
+      {relatedArticles.length > 0 && (
+        <nav class="article-more" aria-label="延伸閱讀">
+          <h2>延伸閱讀</h2>
+          <ul>
+            {relatedArticles.map((a) => (
+              <li><a href={withBase(articleUrlPath(a.slug))}>{a.title}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <nav class="case-nav" aria-label="其他案例">
         <a class="case-nav-item" href={caseUrl(prev.slug)}>

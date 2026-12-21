@@ -5,6 +5,11 @@ import {
   demos, caseCategories, cases, steps, aboutPoints, skills, faqs, withBase, studio,
   STATS_AS_OF, packages, PRICING_NOTE, outcomes,
 } from '../data/site';
+import { articles, articleUrlPath } from '../data/articles';
+
+const latestArticles = [...articles]
+  .sort((x, y) => y.published.localeCompare(x.published))
+  .slice(0, 3);
 
 const caseUrl = (slug: string) => withBase(`cases/${slug}/`);
 // 只顯示有案例的分類，避免點了出現空白
@@ -152,6 +157,32 @@ const repoRow2 = repos.slice(6, 12);
         ))}
       </div>
       <p class="case-empty" id="caseEmpty" hidden>這個分類目前沒有可公開的案例。</p>
+    </div>
+  </section>
+
+  <!-- ===== 實用文章 ===== -->
+  <section class="articles-home" id="articles">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-tag">ARTICLES</div>
+        <h2 class="sec-title">老闆常問的問題，寫成文章</h2>
+        <p class="sec-desc">報價、報表、單據這些重複的工作，哪些值得自動化、怎麼評估、大概要花多少錢。</p>
+      </div>
+      <ul class="article-cards article-cards-home">
+        {latestArticles.map((a) => (
+          <li>
+            <a class="article-card" href={withBase(articleUrlPath(a.slug))}>
+              <span class="article-card-meta">
+                <span class="pill pill-blue">{a.topic}</span>
+                <span class="article-date">約 {a.readMinutes} 分鐘</span>
+              </span>
+              <span class="article-card-title">{a.title}</span>
+              <span class="article-card-desc">{a.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="articles-all" href={withBase('articles/')}>看全部文章 →</a>
     </div>
   </section>
 
