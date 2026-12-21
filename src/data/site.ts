@@ -193,6 +193,8 @@ export interface Demo {
   note: string;
   /** 只放電腦版畫面：手機截圖並排太擠，客戶也不需要 */
   shot: DemoShot;
+  /** 「看截圖」相簿：Demo 系統的真實畫面（虛構資料），只放電腦版 */
+  gallery: DemoShot[];
   /** 選用：點按鈕才播放的示意短片。必須標明是示意，不是系統實際畫面 */
   video?: { src: string; poster: string; label: string };
 }
@@ -216,6 +218,11 @@ export const demos: Demo[] = [
     stack: 'FastAPI · PostgreSQL · React',
     note: '使用虛構資料的展示版，程式碼與啟動步驟都在 GitHub。',
     video: { src: 'demos/workorder-intro.mp4', poster: 'demos/workorder-intro-poster.jpg', label: '影片示意' },
+    gallery: [
+      { src: 'demos/gallery/workorder-1.jpg', alt: '工單列表：每張工單的料號、站別、交期、良率與狀態', caption: '工單列表' },
+      { src: 'demos/gallery/workorder-2.jpg', alt: '良率報表：各料號良率、不良原因排行與準時率', caption: '良率與不良排行報表' },
+      { src: 'demos/gallery/workorder-3.jpg', alt: '工單歷程：派工、品檢、退回與完成的時間軸', caption: '工單歷程' },
+    ],
     shot: { src: 'demos/workorder-orders.png', alt: '工單列表，顯示站別、交期、良率與狀態', caption: '工單列表' },
   },
   {
@@ -231,6 +238,11 @@ export const demos: Demo[] = [
     custom: ['產品與瑕疵種類', '判定規則與門檻', '相機與光源規劃', '工單／MES 串接'],
     stack: 'Python · OpenCV · FastAPI',
     note: '使用合成影像的展示版，結果不代表產線良率；導入時以客戶實拍影像調整。',
+    gallery: [
+      { src: 'demos/gallery/aoi-demo-1.jpg', alt: '金屬墊圈影像判定 NG，標出刮痕位置與差異熱點', caption: '單張檢測：刮痕判 NG' },
+      { src: 'demos/gallery/aoi-demo-2.jpg', alt: '批次檢測：24 張樣本的良率、NG 清單與縮圖', caption: '批次檢測結果' },
+      { src: 'demos/gallery/aoi-demo-3.jpg', alt: '軸套影像判定 OK，沒有瑕疵框', caption: '軸套判 OK' },
+    ],
     shot: { src: 'demos/aoi-ring-ng.png', alt: '單張檢測畫面，墊圈刮痕判定 NG，左邊框出瑕疵、右邊顯示差異熱點', caption: '單張檢測' },
   },
   {
@@ -246,6 +258,11 @@ export const demos: Demo[] = [
     custom: ['匯入既有文件與共用資料夾', '向量或混合檢索', '權限對接既有帳號', 'LINE 或 Teams 機器人', '地端模型'],
     stack: 'Python · FastAPI · BM25 檢索 · Claude API（選用）',
     note: '使用虛構文件的展示版。Claude 模式需自備 API 憑證，會把檢索到的段落送到 Anthropic API，導入時須確認資料政策或改用地端模型。',
+    gallery: [
+      { src: 'demos/gallery/doc-qa-1.jpg', alt: '問 RING-042 外徑公差，右側顯示規格書原文並標出相關句', caption: '查規格附原文來源' },
+      { src: 'demos/gallery/doc-qa-2.jpg', alt: '文件裡沒有答案的問題，系統回答查不到並列出可查的範圍', caption: '查不到就說查不到' },
+      { src: 'demos/gallery/doc-qa-3.jpg', alt: '文件庫：每份文件的類別、可讀角色與版本', caption: '文件庫' },
+    ],
     shot: { src: 'demos/docqa-ring-source.png', alt: '問答畫面：詢問 RING-042 外徑公差，右側顯示規格書原文並標示相關句', caption: '查規格附來源' },
   },
   {
@@ -262,6 +279,11 @@ export const demos: Demo[] = [
     stack: 'Python · FastAPI · RapidOCR · Claude API（選用）',
     note: '使用虛構單據的展示版，數字只代表這批測試集，實拍品質與其他版面未驗證。Claude 模式需自備 API 憑證，會把單據影像送到 Anthropic API。',
     video: { src: 'demos/docentry-intro.mp4', poster: 'demos/docentry-intro-poster.jpg', label: '影片示意' },
+    gallery: [
+      { src: 'demos/gallery/doc-entry-1.jpg', alt: '發票核對畫面：數量、單價標黃，金額標紅並說明差額', caption: '發票核對：有疑慮的欄位標出來' },
+      { src: 'demos/gallery/doc-entry-2.jpg', alt: '單據列表：範例單據與本次處理紀錄，可匯出 Excel 與 ERP CSV', caption: '單據列表' },
+      { src: 'demos/gallery/doc-entry-3.jpg', alt: '手機翻拍的送貨單，讀不清楚的欄位標出請人確認', caption: '送貨單照片核對' },
+    ],
     shot: { src: 'demos/docentry-invoice-review.png', alt: '發票核對畫面：右側數量、單價標黃，金額標紅並說明差 120 元，左側原單框出該金額', caption: '核對標紅欄位' },
   },
   {
@@ -278,6 +300,11 @@ export const demos: Demo[] = [
     stack: 'Python · FastAPI · 規則比對 · openpyxl',
     note: '使用虛構資料的展示版，數字只代表這批測試集，真實導入成效與節省工時未驗證。原因由規則依紀錄推測，最終由人確認；不串接銀行或會計系統。',
     video: { src: 'demos/reconcile-intro.mp4', poster: 'demos/reconcile-intro-poster.jpg', label: '影片示意' },
+    gallery: [
+      { src: 'demos/gallery/reconcile-1.jpg', alt: '核對總覽：庫存差異、可能多付、可能少收、逾期未收，下方採購、進貨、發票三單並排', caption: '核對總覽與三單對照' },
+      { src: 'demos/gallery/reconcile-2.jpg', alt: '應收帳齡：客戶逾期金額分段，與銀行入帳核銷', caption: '應收帳齡與催收' },
+      { src: 'demos/gallery/reconcile-3.jpg', alt: '匯入自己的資料後重新核對應收與入帳', caption: '匯入資料後的應收核對' },
+    ],
     shot: { src: 'demos/reconcile-overview.png', alt: '核對總覽：上方顯示庫存差異 9 項、可能多付 NT$17,262、可能少收 NT$5,200、逾期未收 NT$6,600；應付清單選取一張發票，採購、進貨、發票三張單據並排，單價差異標紅', caption: '核對總覽與三單對照' },
   },
 ];
