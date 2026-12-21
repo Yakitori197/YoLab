@@ -347,6 +347,8 @@ code { font-family: var(--mono); }
 [data-theme="dark"] .oss { background: #05070f; border-block: 1px solid var(--border-2); }
 .oss-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 44px; }
 .oss-intro { max-width: 700px; }
+.oss-demo-head { margin-bottom: 28px; }
+.oss-demo-head .sec-title { margin-bottom: 0; }
 .oss .sec-title { color: #fff; }
 .oss .sec-desc { color: #a0aec0; }
 .oss-rows { display: flex; flex-direction: column; gap: 16px; }

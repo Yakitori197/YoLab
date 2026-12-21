@@ -296,16 +296,9 @@ const repoRow2 = repos.slice(6, 12);
 
   <!-- ===== 開源實驗室 ===== -->
   <section class="oss" id="opensource">
-    <div class="container oss-head">
-      <div class="oss-intro">
-        <div class="sec-tag sec-tag-green">OPEN SOURCE LAB</div>
-        <h2 class="sec-title">程式碼是公開的，你可以自己去看</h2>
-        <p class="sec-desc">
-          下面每一張卡都是一個真實存在的 repo，不是示意圖。想知道我怎麼寫程式、註解寫不寫、測試有沒有跑，點進去看最快。
-        </p>
-        <p class="oss-stats">目前 <b>{stats.repos}</b> 個公開專案，其中 <b>{stats.ci}</b> 個每次修改都會自動測試（統計至 {STATS_AS_OF}，可在 GitHub 自行查證）。</p>
-      </div>
-      <a class="btn btn-outline-light" href={GITHUB_URL} target="_blank" rel="noopener">前往 GitHub ↗</a>
+    <div class="container oss-demo-head">
+      <div class="sec-tag sec-tag-green">DEMO</div>
+      <h2 class="sec-title">作品 Demo</h2>
     </div>
 
     <div class="container">
@@ -379,6 +372,18 @@ const repoRow2 = repos.slice(6, 12);
           </div>
         )}
       </div>
+    </div>
+
+    <div class="container oss-head">
+      <div class="oss-intro">
+        <div class="sec-tag sec-tag-green">OPEN SOURCE LAB</div>
+        <h2 class="sec-title">程式碼是公開的，你可以自己去看</h2>
+        <p class="sec-desc">
+          下面每一張卡都是一個真實存在的 repo，不是示意圖。想知道我怎麼寫程式、註解寫不寫、測試有沒有跑，點進去看最快。
+        </p>
+        <p class="oss-stats">目前 <b>{stats.repos}</b> 個公開專案，其中 <b>{stats.ci}</b> 個每次修改都會自動測試（統計至 {STATS_AS_OF}，可在 GitHub 自行查證）。</p>
+      </div>
+      <a class="btn btn-outline-light" href={GITHUB_URL} target="_blank" rel="noopener">前往 GitHub ↗</a>
     </div>
 
     <div class="oss-rows">
