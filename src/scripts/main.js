@@ -199,8 +199,10 @@
                 v.src = b.getAttribute("data-demo-play");
                 title.textContent = b.getAttribute("data-demo-title");
                 dlg.showModal();
+                v.muted = false;
                 var p = v.play();
-                if (p && p.catch) p.catch(function () {});
+                /* 瀏覽器不允許有聲自動播放時，改成靜音播放，使用者可自行開聲音 */
+                if (p && p.catch) p.catch(function () { v.muted = true; v.play().catch(function () {}); });
             });
         });
         dlg.querySelector("[data-demo-close]").addEventListener("click", function () { dlg.close(); });
