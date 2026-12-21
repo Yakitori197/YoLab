@@ -30,6 +30,7 @@ export interface Article {
   sections: ArticleSection[];
   /** 相關案例（site.ts cases[].slug），文末與案例頁會互相連結 */
   relatedCase?: string;
+  related?: string[];
   relatedDemo?: string;
   ctaTitle?: string;
 }
@@ -37,6 +38,7 @@ export interface Article {
 export const articles: Article[] = [
   {
     slug: 'machining-quote-system',
+    related: ['excel-automation-cost', 'small-factory-work-orders', 'pdf-order-to-excel'],
     title: '加工廠報價單還在用 Excel？如何避免報錯單價、自動產生工單',
     description:
       '加工廠複製舊報價單改數字，最常漏改單價、選錯料號。整理報價出錯的原因、料號單價主檔怎麼建、報價和工單怎麼共用資料，以及導入前要先評估的事。',
@@ -125,6 +127,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'excel-automation-cost',
+    related: ['daily-production-reports', 'pdf-order-to-excel', 'machining-quote-system'],
     title: 'Excel 自動化費用怎麼算？報表委外開發多久能回本？',
     description: '同樣是合併報表，為什麼有人只要改範本，有人得做一套系統？從每天收檔、整理到寄信，拆開看哪些工作會影響 Excel 自動化費用，再用自己的工時試算回本時間，判斷值不值得委外。',
     topic: '報表自動化',
@@ -208,6 +211,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'pdf-order-to-excel',
+    related: ['purchase-three-way-match', 'excel-automation-cost', 'machining-quote-system'],
     title: 'PDF 訂單轉 Excel 怎麼做？料號、數量和改單怎麼核對？',
     description: '客戶把訂單寄成 PDF，業務得照著打進 Excel，改單又怕匯入兩次。這篇說明 PDF 訂單轉 Excel 前要分哪些版面、怎麼抓明細、哪些欄位要請人看，以及匯入前如何查出漏列和重複訂單。',
     topic: '單據處理',
@@ -292,6 +296,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'small-factory-work-orders',
+    related: ['daily-production-reports', 'aoi-metal-inspection', 'machining-quote-system'],
     title: '小型工廠工單管理系統怎麼選？從 Excel 派工到手機品檢',
     description: '工單印出來就找不到進度，品檢結果又在另一張表。小型工廠工單管理系統該先做哪些功能？拿一張趕交的工單，走過派工、報工、手機品檢和返工，看看哪裡能沿用 Excel，哪裡需要留下交接紀錄。',
     topic: '工單與品檢',
@@ -375,6 +380,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'daily-production-reports',
+    related: ['small-factory-work-orders', 'aoi-metal-inspection', 'inventory-discrepancy'],
     title: '多廠區生產日報自動彙整怎麼做？從手機填報到主管看板',
     description: '各廠每天交一份 Excel，月底卻對不出總數。這篇把多廠區生產日報自動彙整拆成幾個步驟，從夜班日期、產量單位、手機補報到看板上的缺件提醒，說明主管怎麼查到每個數字的來處。',
     topic: '生產日報',
@@ -458,6 +464,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'purchase-three-way-match',
+    related: ['inventory-discrepancy', 'pdf-order-to-excel', 'excel-automation-cost'],
     title: '採購三單比對怎麼做？採購單、進貨單和發票對不起來怎麼查？',
     description: '供應商分批交貨，月底卻開在同一張發票，會計怎麼查有沒有重複請款？從採購三單比對開始，教你用 Excel 整理訂購量、實收量和已請款量，分清楚單價差異、退貨和待補的單據。',
     topic: '採購對帳',
@@ -541,6 +548,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'inventory-discrepancy',
+    related: ['purchase-three-way-match', 'pdf-order-to-excel', 'small-factory-work-orders'],
     title: '工廠庫存對不上怎麼查？從盤點差異追到出入庫紀錄',
     description: '倉庫明明少了一箱，電腦卻還有庫存。工廠庫存對不上怎麼查？從盤點時間、倉位和包裝單位開始，帶你沿著領料、退料、調撥紀錄往回找，分清楚是漏登、放錯位置，還是真的短少。',
     topic: '庫存盤點',
@@ -624,6 +632,7 @@ export const articles: Article[] = [
   },
   {
     slug: 'aoi-metal-inspection',
+    related: ['small-factory-work-orders', 'daily-production-reports', 'machining-quote-system'],
     title: '人工全檢能改用 AOI 瑕疵檢測嗎？金屬加工廠先評估這 5 件事',
     description: '金屬件反光，刮痕換個角度才看得見，適合做 AOI 瑕疵檢測嗎？從挑樣品、試光源、跟上產線速度，到分開看漏判和誤判，整理金屬加工廠找設備前可以自己先做的準備和驗收方法。',
     topic: '產線品管',

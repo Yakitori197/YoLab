@@ -14,7 +14,14 @@ interface Props {
 const { a } = Astro.props;
 const related = a.relatedCase ? cases.find((c) => c.slug === a.relatedCase) : undefined;
 const demo = demos.find((d) => d.name === a.relatedDemo);
-const others = articles.filter((x) => x.slug !== a.slug).slice(0, 3);
+const preferred = (a.related ?? []).map((slug) => {
+  const article = articles.find((item) => item.slug === slug);
+  if (!article) throw new Error(`文章 ${a.slug} 的 related 找不到文章：${slug}`);
+  return article;
+});
+const others = [...new Set([...preferred, ...articles])]
+  .filter((item) => item.slug !== a.slug)
+  .slice(0, 3);
 const path = articleUrlPath(a.slug);
 const fmt = (d: string) => d.replaceAll('-', '/');
 
