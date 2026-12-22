@@ -370,6 +370,20 @@ code { font-family: var(--mono); }
 
 /* ---------- 作品 Demo 大卡片（開源實驗室內） ---------- */
 .demo-carousel { margin-bottom: 44px; }
+.demo-lead { margin: 14px 0 0; font-size: 15px; line-height: 1.8; color: #cbd5e0; }
+/* 工廠流程:四站橫排加一條橫跨全部的「每一站都能查」 */
+.demo-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 26px; margin: 0 0 20px; padding: 0; list-style: none; }
+.demo-flow li { position: relative; min-width: 0; }
+.demo-flow li:nth-child(-n+3)::after { content: ''; position: absolute; top: 50%; right: -16px; width: 7px; height: 7px; border: solid #8a96a8; border-width: 2px 2px 0 0; transform: translateY(-50%) rotate(45deg); }
+.demo-flow-every { grid-column: 1 / -1; }
+.demo-stop { width: 100%; min-height: 64px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: inherit; color: #e2e8f0; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--r-md); cursor: pointer; transition: background .2s, border-color .2s; }
+.demo-stop b { font-size: 16px; font-weight: 700; color: #fff; white-space: nowrap; }
+.demo-stop span { font-size: 12.5px; color: #a0aec0; }
+.demo-stop:hover { background: rgba(255, 255, 255, 0.1); }
+.demo-stop.is-active { border-color: var(--green); background: rgba(79, 211, 154, 0.14); }
+.demo-stop.is-active span { color: #cbd5e0; }
+.demo-flow-every .demo-stop { flex-direction: row; gap: 10px; min-height: 44px; padding: 8px; }
+.demo-flow-every .demo-stop b { font-size: 14px; }
 .demo-viewport {
     display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
     overscroll-behavior-x: contain; scrollbar-width: none;
@@ -755,6 +769,11 @@ code { font-family: var(--mono); }
 @media (max-width: 900px) {
     .demo-card { grid-template-columns: 1fr; gap: 28px; padding: 24px; }
     .demo-card h3 { font-size: 22px; }
+    .demo-flow { gap: 8px 16px; }
+    .demo-flow li:nth-child(-n+3)::after { right: -11px; width: 5px; height: 5px; }
+    .demo-stop { padding: 8px 2px; }
+    .demo-stop b { font-size: clamp(12.5px, 3.75vw, 14px); }
+    .demo-stop span { font-size: 12px; }
 }
 
 /* ---------- 2026-12 改版：先講結果 ---------- */

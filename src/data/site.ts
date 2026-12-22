@@ -309,6 +309,15 @@ export const demos: Demo[] = [
   },
 ];
 
+/** 工廠流程:作品 Demo 依這個順序排列;every 表示每一站都用得到。 */
+export const demoFlow: { name: string; stage: string; label: string; every?: boolean }[] = [
+  { name: 'yolab-doc-entry', stage: '接單', label: '單據辨識' },
+  { name: 'yolab-workorder', stage: '生產', label: '工單品檢' },
+  { name: 'yolab-aoi-demo', stage: '檢驗', label: 'AOI 檢測' },
+  { name: 'yolab-reconcile', stage: '盤點對帳', label: '帳實核對' },
+  { name: 'yolab-doc-qa', stage: '每一站都能查', label: '企業文件問答', every: true },
+];
+
 export const repoUrl = (r: Repo) => `${GITHUB_URL}/${r.slug ?? r.name}`;
 
 /** 案例分類。key 用於首頁篩選,label 顯示在頁籤上 */

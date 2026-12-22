@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   LINE_URL, GITHUB_URL, stack, stats, services, repos, repoUrl,
-  demos, caseCategories, cases, steps, aboutPoints, skills, faqs, withBase, studio,
+  demos, demoFlow, caseCategories, cases, steps, aboutPoints, skills, faqs, withBase, studio,
   STATS_AS_OF, packages, PRICING_NOTE, outcomes,
 } from '../data/site';
 import { articles, articleUrlPath } from '../data/articles';
@@ -21,6 +21,14 @@ const visibleCategories = caseCategories.filter(
 const stackLoop = [...stack, ...stack];
 const repoRow1 = repos.slice(0, 6);
 const repoRow2 = repos.slice(6, 12);
+
+/* Demo 卡片依工廠流程排序;漏列或名稱打錯時直接讓建置失敗 */
+const flowDemos = demoFlow.map((f) => {
+  const d = demos.find((x) => x.name === f.name);
+  if (!d) throw new Error(`demoFlow 找不到作品:${f.name}`);
+  return d;
+});
+if (flowDemos.length !== demos.length) throw new Error('demoFlow 與 demos 數量不一致');
 ---
 
 <BaseLayout faqSchema={true}>
@@ -299,12 +307,22 @@ const repoRow2 = repos.slice(6, 12);
     <div class="container oss-demo-head">
       <div class="sec-tag sec-tag-green">DEMO</div>
       <h2 class="sec-title">作品 Demo</h2>
+      <p class="demo-lead">從接單到對帳，每一站都可以單獨做。先從最花時間的那一站開始。</p>
     </div>
 
     <div class="container">
       <div class="demo-carousel" data-demo-carousel role="region" aria-roledescription="carousel" aria-label="作品 Demo">
+        <ol class="demo-flow" aria-label="工廠流程">
+          {demoFlow.map((f, i) => (
+            <li class:list={[{ 'demo-flow-every': f.every }]}>
+              <button type="button" class="demo-stop" data-demo-stop={i}>
+                <b>{f.stage}</b><span>{f.label}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
         <div class="demo-viewport" data-demo-viewport>
-          {demos.map((d, i) => (
+          {flowDemos.map((d) => (
             <article class="demo-card" role="group" aria-roledescription="slide" aria-labelledby={`demo-${d.name}`}>
             <div class="demo-body">
               <div class="demo-tags">
@@ -364,7 +382,7 @@ const repoRow2 = repos.slice(6, 12);
           <div class="demo-nav">
             <button class="demo-arrow" type="button" data-demo-prev aria-label="上一個作品"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
             <div class="demo-dots">
-              {demos.map((d, i) => (
+              {flowDemos.map((d, i) => (
                 <button type="button" class="demo-dot" data-demo-dot={i} aria-label={`顯示${d.title}`} />
               ))}
             </div>
