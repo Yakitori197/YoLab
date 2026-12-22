@@ -134,6 +134,7 @@
             var slides = vp ? vp.children : [];
             if (!vp || slides.length < 2) return;
             var dots = root.querySelectorAll("[data-demo-dot]");
+            var stops = root.querySelectorAll("[data-demo-stop]");
             var idx = 0, hover = false, visible = true, resumeAt = 0, st;
 
             function current() {
@@ -149,6 +150,10 @@
                 for (var k = 0; k < dots.length; k++) {
                     dots[k].classList.toggle("is-active", k === i);
                     dots[k].setAttribute("aria-current", k === i ? "true" : "false");
+                }
+                for (k = 0; k < stops.length; k++) {
+                    stops[k].classList.toggle("is-active", k === i);
+                    stops[k].setAttribute("aria-current", k === i ? "true" : "false");
                 }
             }
             function go(i) {
@@ -178,6 +183,9 @@
             if (next) next.addEventListener("click", function () { holdOff(); go(current() + 1); });
             for (var k = 0; k < dots.length; k++) {
                 dots[k].addEventListener("click", function (e) { holdOff(); go(Number(e.currentTarget.getAttribute("data-demo-dot"))); });
+            }
+            for (k = 0; k < stops.length; k++) {
+                stops[k].addEventListener("click", function (e) { holdOff(); go(Number(e.currentTarget.getAttribute("data-demo-stop"))); });
             }
             if ("IntersectionObserver" in window) {
                 new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.3 }).observe(root);
