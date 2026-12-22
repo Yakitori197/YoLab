@@ -238,6 +238,7 @@ export const demos: Demo[] = [
     custom: ['產品與瑕疵種類', '判定規則與門檻', '相機與光源規劃', '工單／MES 串接'],
     stack: 'Python · OpenCV · FastAPI',
     note: '使用合成影像的展示版，結果不代表產線良率；導入時以客戶實拍影像調整。',
+    video: { src: 'demos/aoi-intro.mp4', poster: 'demos/aoi-intro-poster.jpg', label: '介紹影片' },
     gallery: [
       { src: 'demos/gallery/aoi-demo-1.jpg', alt: '金屬墊圈影像判定 NG，標出刮痕位置與差異熱點', caption: '單張檢測：刮痕判 NG' },
       { src: 'demos/gallery/aoi-demo-2.jpg', alt: '批次檢測：24 張樣本的良率、NG 清單與縮圖', caption: '批次檢測結果' },
@@ -258,6 +259,7 @@ export const demos: Demo[] = [
     custom: ['匯入既有文件與共用資料夾', '向量或混合檢索', '權限對接既有帳號', 'LINE 或 Teams 機器人', '地端模型'],
     stack: 'Python · FastAPI · BM25 檢索 · Claude API（選用）',
     note: '使用虛構文件的展示版。Claude 模式需自備 API 憑證，會把檢索到的段落送到 Anthropic API，導入時須確認資料政策或改用地端模型。',
+    video: { src: 'demos/docqa-intro.mp4', poster: 'demos/docqa-intro-poster.jpg', label: '介紹影片' },
     gallery: [
       { src: 'demos/gallery/doc-qa-1.jpg', alt: '問 RING-042 外徑公差，右側顯示規格書原文並標出相關句', caption: '查規格附原文來源' },
       { src: 'demos/gallery/doc-qa-2.jpg', alt: '文件裡沒有答案的問題，系統回答查不到並列出可查的範圍', caption: '查不到就說查不到' },
