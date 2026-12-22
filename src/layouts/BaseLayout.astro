@@ -122,6 +122,24 @@ const faqPageSchema = {
         } catch (e) {}
       })();
     </script>
+
+    <!-- 流量統計(Umami,不使用 cookie):只在正式網域計入。
+         站主自己的裝置開一次 ?stats=off 就不再計入,?stats=on 恢復。 -->
+    <script is:inline>
+      (function () {
+        try {
+          var s = new URLSearchParams(location.search).get('stats');
+          if (s === 'off') localStorage.setItem('umami.disabled', '1');
+          if (s === 'on') localStorage.removeItem('umami.disabled');
+        } catch (e) {}
+      })();
+    </script>
+    <script
+      is:inline
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="6de8d0f6-3e2a-4fc7-8e03-578a46f26d2d"
+      data-domains="yakitori197.github.io"></script>
   </head>
 
   <body>
@@ -233,7 +251,7 @@ const faqPageSchema = {
         </div>
       </div>
       <div class="container footer-bottom">
-        <span>© 2026 YoLab 軟體開發工作室. 保留所有權利。</span>
+        <span>© 2026 YoLab 軟體開發工作室. 保留所有權利。本站使用不含 cookie 的匿名流量統計。</span>
         <a href={GITHUB_URL} target="_blank" rel="noopener">github.com/Yakitori197</a>
       </div>
     </footer>
@@ -248,6 +266,7 @@ const faqPageSchema = {
 
     <script>
       import '../scripts/main.js';
+      import '../scripts/track.js';
     </script>
   </body>
 </html>
